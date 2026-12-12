@@ -1,0 +1,115 @@
+{
+  "name": "atlas-ide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Atlas IDE — a desktop development environment",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "postinstall": "node scripts/setup-language-servers.mjs",
+    "test": "node --test",
+    "desktop": "npm run rebuild:pty && node scripts/launch-electron.cjs",
+    "install:desktop": "./scripts/install-desktop.sh",
+    "extension:package": "node scripts/package-extension.mjs",
+    "rebuild:pty": "electron-rebuild -f -w node-pty",
+    "package:linux": "npm run rebuild:pty && electron-builder --linux AppImage --x64 --publish never --config.directories.output=dist/linux",
+    "package:windows": "npm run rebuild:pty && electron-builder --win nsis --x64 --publish never --config.directories.output=dist/windows-installer",
+    "package:dir": "npm run rebuild:pty && electron-builder --dir --publish never",
+    "package:windows:portable": "electron-builder --win zip --x64 --config.npmRebuild=false --publish never --config.directories.output=dist/windows-portable"
+  },
+  "main": "electron/main.cjs",
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "^2.0.11",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "bash-language-server": "5.8.1",
+    "fflate": "^0.8.4",
+    "intelephense": "1.18.5",
+    "node-pty": "^1.1.0",
+    "prismjs": "^1.30.0",
+    "pyright": "1.1.414",
+    "typescript": "6.0.3",
+    "typescript-language-server": "6.1.0",
+    "vscode-langservers-extracted": "4.10.0",
+    "yaml-language-server": "2.0.0"
+  },
+  "allowScripts": {
+    "node-pty@1.1.0": true
+  },
+  "build": {
+    "appId": "dev.atlas.ide",
+    "productName": "Atlas IDE",
+    "artifactName": "Atlas-IDE-${version}-${os}-${arch}.${ext}",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!.git/**",
+      "!tests/**",
+      "!workspaces/**",
+      "!packaging/**",
+      "!run-forge.sh",
+      "!scripts/launch-electron.cjs",
+      "!*.log"
+    ],
+    "electronFuses": {
+      "runAsNode": true
+    },
+    "linux": {
+      "executableName": "atlas-ide",
+      "category": "Development",
+      "icon": "build/icons",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "maintainer": "Atlas IDE Project",
+      "description": "Desktop development environment",
+      "desktop": {
+        "entry": {
+          "Name": "Atlas IDE",
+          "Comment": "Desktop development environment",
+          "Categories": "Development;IDE;"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "win": {
+      "icon": "public/logo/logo.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Atlas IDE",
+      "uninstallDisplayName": "Atlas IDE"
+    }
+  },
+  "desktopName": "atlas-ide"
+}

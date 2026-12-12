@@ -1,0 +1,1 @@
+Droid Sans Mono is a Google Android font distributed under the Apache License, Version 2.0. The accompanying LICENSE.txt contains the full license text.

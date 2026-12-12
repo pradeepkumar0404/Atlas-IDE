@@ -1,0 +1,18 @@
+{
+  "manifestVersion": 1,
+  "id": "sample.hello-forge",
+  "name": "Hello Forge",
+  "publisher": "Sample",
+  "version": "1.0.0",
+  "description": "A small Forge extension demonstrating a command, sidebar view, toolbar action, and theme.",
+  "entryPoint": "index.cjs",
+  "activationEvents": ["onStartupFinished"],
+  "permissions": ["ai"],
+  "contributes": {
+    "commands": [{ "command": "helloForge.greet", "title": "Hello Forge: Greet" }],
+    "views": [{ "id": "helloForge.panel", "title": "Hello Forge" }],
+    "toolbar": [{ "id": "helloForge.toolbar", "title": "Hello" , "command": "helloForge.greet"}],
+    "editorActions": [{ "id": "helloForge.editor", "title": "Hello Editor", "command": "helloForge.greet" }],
+    "themes": [{ "id": "helloForge.midnight", "label": "Hello Midnight", "colors": { "--bg": "#101318", "--panel": "#191e26", "--editor": "#0d1015", "--text": "#e5eaf2", "--accent": "#7798d7" } }]
+  }
+}

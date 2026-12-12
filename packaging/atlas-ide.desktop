@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Atlas IDE
+Comment=Desktop development environment
+Exec=atlas-ide %U
+Terminal=false
+Type=Application
+Categories=Development;IDE;
+StartupWMClass=atlas-ide
+Icon=atlas-ide
