@@ -1,0 +1,26 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": "1.0.0",
+  "minimumAtlasVersion": "0.1.0",
+  "id": "atlas.project-explorer",
+  "name": "Atlas Project Explorer",
+  "publisher": "Atlas Examples",
+  "version": "1.0.0",
+  "description": "A custom sidebar view showing files and folders from the current workspace root.",
+  "entryPoint": "index.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "permissions": [
+    "workspace.read"
+  ],
+  "contributes": {
+    "views": [
+      {
+        "id": "project-explorer.panel",
+        "title": "Project Explorer",
+        "location": "sidebar"
+      }
+    ]
+  }
+}

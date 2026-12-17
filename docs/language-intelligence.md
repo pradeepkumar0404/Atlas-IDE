@@ -18,7 +18,7 @@ Profiles for C#, Kotlin, Lua, Ruby, Dart, Markdown, and SQL still need a compati
 - Tree-sitter, DAP debugging, semantic-token rendering, inlay hints, code lenses, and advanced refactorings are not implemented in the editor.
 - LSP requests are wired for completion, hover, definition, references, rename, formatting, code actions, signature help, and diagnostics; a feature is only available when the active server advertises it.
 - Workspace-wide rename edits are restricted to files inside the selected workspace.
-- VS Code extensions are not activated through a partial compatibility shim. Atlas IDE uses its own extension API and language-server registry.
+- Language-server integrations are configured independently in Toolchains. Atlas extensions use the public Atlas extension API.
 
 ## Verification
 

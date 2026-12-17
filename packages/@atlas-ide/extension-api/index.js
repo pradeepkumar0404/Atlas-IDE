@@ -1,0 +1,27 @@
+'use strict';
+const api = () => {
+  const value = globalThis.__atlasExtensionApi;
+  if (!value) throw new Error('Atlas Extension API is only available inside an active Atlas extension host.');
+  return value;
+};
+const proxy = key => new Proxy(Object.create(null), { get(_target, member) { const service = api()[key]; const value = service?.[member]; return typeof value === 'function' ? value.bind(service) : value; } });
+exports.events = proxy('events');
+exports.commands = proxy('commands');
+exports.window = proxy('window');
+exports.workspace = proxy('workspace');
+exports.languages = proxy('languages');
+exports.toolbar = proxy('toolbar');
+exports.editor = proxy('editor');
+exports.menus = proxy('menus');
+exports.statusBar = proxy('statusBar');
+exports.themes = proxy('themes');
+exports.network = proxy('network');
+exports.configuration = proxy('configuration');
+exports.storage = proxy('storage');
+exports.secrets = proxy('secrets');
+exports.terminal = proxy('terminal');
+exports.process = proxy('process');
+exports.ai = proxy('ai');
+exports.log = proxy('log');
+exports.views = proxy('views');
+exports.extension = new Proxy(Object.create(null), { get(_target, member) { return api().extension[member]; } });

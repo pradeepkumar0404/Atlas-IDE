@@ -1,0 +1,15 @@
+{
+  "name": "@atlas-ide/extension-api",
+  "version": "1.0.0",
+  "description": "Public TypeScript API for Atlas IDE extensions",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "license": "MIT",
+  "main": "index.js"
+}

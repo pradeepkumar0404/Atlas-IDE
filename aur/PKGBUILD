@@ -1,0 +1,32 @@
+# Maintainer: Atlas IDE Project
+pkgname=atlas-ide-bin
+pkgver=2.0.0
+pkgrel=1
+pkgdesc='Desktop development environment for Atlas IDE'
+arch=('x86_64')
+url='https://github.com/pradeepkumar0404/Atlas-IDE'
+license=('custom')
+provides=('atlas-ide')
+conflicts=('atlas-ide')
+depends=(
+  'alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc'
+  'gtk3' 'libsecret' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext'
+  'libxfixes' 'libxrandr' 'libxrender' 'libxss' 'libxtst' 'mesa' 'nspr' 'nss'
+  'pango' 'systemd-libs' 'util-linux-libs' 'xdg-utils'
+)
+_pkgfile="Atlas-IDE-${pkgver}-linux-x86_64.pacman"
+source=("${_pkgfile}::${url}/releases/download/v${pkgver}/${_pkgfile}")
+sha256sums=('ed2e095322ca0426aef4ac71dd3c87c9d02024e09ecb01c1d4cd9ca3a896a1a2')
+
+package() {
+  bsdtar -xf "${srcdir}/${_pkgfile}" -C "${pkgdir}" --no-same-owner \
+    --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE' --exclude='.INSTALL'
+
+  local app_bin="${pkgdir}/opt/Atlas IDE/atlas-ide"
+  [[ -x "${app_bin}" ]] || { echo 'Packaged Atlas IDE executable is missing.' >&2; return 1; }
+  [[ -f "${pkgdir}/usr/share/applications/atlas-ide.desktop" ]] || { echo 'Atlas IDE desktop entry is missing.' >&2; return 1; }
+  [[ -f "${pkgdir}/usr/share/icons/hicolor/512x512/apps/atlas-ide.png" ]] || { echo 'Atlas IDE icon is missing.' >&2; return 1; }
+
+  install -d "${pkgdir}/usr/bin"
+  ln -s '/opt/Atlas IDE/atlas-ide' "${pkgdir}/usr/bin/atlas-ide"
+}

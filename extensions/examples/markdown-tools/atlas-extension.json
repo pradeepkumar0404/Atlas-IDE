@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": "1.0.0",
+  "minimumAtlasVersion": "0.1.0",
+  "id": "atlas.markdown-tools",
+  "name": "Atlas Markdown Tools",
+  "publisher": "Atlas Examples",
+  "version": "1.0.0",
+  "description": "Create a Markdown note in the workspace through the scoped workspace API.",
+  "entryPoint": "index.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "permissions": [
+    "workspace.write"
+  ],
+  "contributes": {
+    "views": [
+      {
+        "id": "markdown-tools.panel",
+        "title": "Markdown Tools",
+        "location": "sidebar"
+      }
+    ],
+    "commands": [
+      {
+        "command": "markdownTools.createNote",
+        "title": "Markdown Tools: Create Note"
+      }
+    ]
+  }
+}

@@ -1,12 +1,23 @@
-# Atlas IDE 0.1.0
+# Atlas IDE 2.0.0
 
-Atlas IDE is a desktop workspace that brings project navigation, code editing, search, terminal access, source control tools, toolchain discovery, and run actions together.
+Atlas IDE 2.0.0 brings the desktop IDE and its local extension platform together in one release.
 
-## Installers
+## Highlights
 
-- **Windows x64:** `Atlas-IDE-Setup-0.1.0.exe` — run the installer and follow the setup prompts.
-- **Linux x86_64:** `Atlas-IDE-0.1.0-linux-x86_64.tar.gz` — extract the archive, open its `Atlas-IDE` directory in a terminal, and run `chmod +x install.sh && ./install.sh`. This installs the AppImage and a launcher for your user account. AppImage support and FUSE compatibility may be required by your distribution.
+- Expanded editor support with language-aware indentation, completion, templates, and navigation.
+- Markdown editing tools, preview controls, and formatting toolbar.
+- Improved project navigation, source control, terminal, and build/run workflows.
+- Local Atlas extension SDK, CLI, package format, contribution system, and extension manager.
+- Production package targets for Windows x64/ARM64 and Linux x86_64 AppImage, DEB, RPM, and Pacman.
 
-## Notes
+## Downloads
 
-Language features and run actions depend on the supported language tools available to Atlas IDE and the selected project. Extension management is not available in this release.
+- Windows x64 installer: `Atlas-IDE-2.0.0-win-x64.exe`
+- Windows ARM64 installer: `Atlas-IDE-2.0.0-win-arm64.exe`
+- Windows combined installer: `Atlas-IDE-2.0.0-win.exe`
+- Linux AppImage: `Atlas-IDE-2.0.0-linux-x86_64.AppImage`
+- Debian/Ubuntu: `Atlas-IDE-2.0.0-linux-amd64.deb`
+- Fedora/RHEL: `Atlas-IDE-2.0.0-linux-x86_64.rpm`
+- Arch Linux: `Atlas-IDE-2.0.0-linux-x86_64.pacman`
+
+Windows installers in this release are unsigned unless a trusted code-signing certificate is configured during the build. Linux packages target x86_64. See [the production release guide](docs/PRODUCTION_RELEASE_GUIDE.md) for installation, verification, and platform test instructions.

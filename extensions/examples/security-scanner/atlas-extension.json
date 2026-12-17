@@ -1,0 +1,32 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": "1.0.0",
+  "minimumAtlasVersion": "0.1.0",
+  "id": "atlas.workspace-security-scanner",
+  "name": "Atlas Workspace Security Scanner",
+  "publisher": "Atlas Examples",
+  "version": "1.0.0",
+  "description": "Scan a bounded set of small text files for common secret patterns. Results are shown in an extension-owned view.",
+  "entryPoint": "index.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "permissions": [
+    "workspace.read"
+  ],
+  "contributes": {
+    "views": [
+      {
+        "id": "security-scanner.panel",
+        "title": "Security Scanner",
+        "location": "sidebar"
+      }
+    ],
+    "commands": [
+      {
+        "command": "securityScanner.scan",
+        "title": "Scan workspace for secrets"
+      }
+    ]
+  }
+}

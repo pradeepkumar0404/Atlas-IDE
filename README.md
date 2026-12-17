@@ -6,8 +6,8 @@ Atlas IDE is a desktop workspace for editing projects, navigating files, searchi
 
 Get the latest release from [GitHub Releases](https://github.com/pradeepkumar0404/Atlas-IDE/releases/latest).
 
-- **Windows 10/11, x64:** download `Atlas-IDE-Setup-0.1.0.exe`, run it, and follow the setup prompts.
-- **Arch Linux and other Linux distributions, x86_64:** download `Atlas-IDE-0.1.0-linux-x86_64.tar.gz`, extract it, open the extracted `Atlas-IDE` folder in a terminal, then run `chmod +x install.sh && ./install.sh`. The installer adds Atlas IDE to your user application menu. AppImage support and FUSE compatibility may be required by your distribution.
+- **Windows 10/11, x64:** download `Atlas-IDE-2.0.0-win.exe` (or the x64/ARM64 installer for your device), run it, and follow the setup prompts.
+- **Arch Linux and other Linux distributions, x86_64:** download the AppImage for a portable install, or choose the `.deb`, `.rpm`, or `.pacman` package for your distribution. These packages install the `atlas-ide` command and application menu launcher.
 
 The application package includes its desktop runtime. Project compilers and interpreters remain system tools and can be configured in Atlas IDE settings.
 
@@ -26,10 +26,10 @@ To build an x64 Linux AppImage:
 npm run package:linux
 ```
 
-A Windows NSIS installer is built on Windows with `npm run package:windows`. From Linux, `npm run package:windows:portable` creates a portable Windows archive. The GitHub Actions workflow in `.github/workflows/build-installers.yml` builds Linux and Windows artifacts on native runners.
+Windows NSIS installers and Linux AppImage, DEB, RPM, and Pacman packages are built with `npm run dist:win` and `npm run dist:linux`. See [the production release guide](docs/PRODUCTION_RELEASE_GUIDE.md) for signing, checksums, testing, GitHub Releases, and AUR publishing.
 
 To run the browser interface, use `npm start` and visit `http://127.0.0.1:4173`.
 
 ## Current capabilities
 
-Atlas IDE includes project navigation, file editing, search, syntax coloring, completion and language intelligence integrations, an integrated terminal, output and run actions, source control tools, toolchain discovery, and settings. Language features and run actions depend on the supported language tools available to the application and selected project. Extension management is not available in this release.
+Atlas IDE includes project navigation, file editing, search, syntax coloring, completion and language intelligence integrations, an integrated terminal, output and run actions, source control tools, toolchain discovery, and settings. Language features and run actions depend on the supported language tools available to the application and selected project. Atlas IDE also includes a local extension platform with a developer SDK, extension manager, and contribution APIs.

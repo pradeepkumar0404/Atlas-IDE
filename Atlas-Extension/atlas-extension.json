@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": "1.0.0",
+  "minimumAtlasVersion": "0.1.0",
+  "id": "atlas.live-server",
+  "name": "Atlas Live Server",
+  "publisher": "Atlas Community",
+  "version": "1.0.0",
+  "description": "Serve HTML, CSS, JavaScript and PHP workspace projects on localhost with one click.",
+  "entryPoint": "index.cjs",
+  "categories": ["Productivity", "Developer Utilities"],
+  "tags": ["live-server", "html", "css", "javascript", "php", "preview"],
+  "license": "MIT",
+  "activationEvents": ["onStartupFinished", "onFile:*", "onView"],
+  "permissions": ["workspace.read", "process", "network"],
+  "contributes": {
+    "toolbar": [
+      { "id": "live-server.start", "title": "Live Preview", "command": "liveServer.start", "icon": "◫" }
+    ],
+    "views": [
+      { "id": "live-server.panel", "title": "Live Server", "location": "sidebar", "description": "Start and stop a local website preview." }
+    ],
+    "commands": [
+      { "command": "liveServer.start", "title": "Live Server: Start or open preview" },
+      { "command": "liveServer.stop", "title": "Live Server: Stop" }
+    ],
+    "statusBar": [
+      { "id": "live-server.status", "text": "Live Server: stopped", "command": "liveServer.start" }
+    ]
+  },
+  "configuration": [
+    { "key": "port", "title": "Local server port", "type": "number", "default": 5500 },
+    { "key": "serverMode", "title": "Server mode (auto, static, or php)", "type": "string", "default": "auto" }
+  ]
+}
