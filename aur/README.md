@@ -1,4 +1,4 @@
-# atlas-ide-bin AUR package
+# atlas-ide AUR package
 
 This PKGBUILD repackages the x86_64 Pacman artifact produced by `npm run dist:linux`.
 

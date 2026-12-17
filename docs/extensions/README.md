@@ -2,6 +2,8 @@
 
 Atlas extensions are local, versioned packages running in a separate Node.js process. The public API is `@atlas-ide/extension-api` (v1); packages declare `atlas-extension.json` and may be installed from a folder or `.atlas-ext` ZIP archive. There is no online catalogue or publishing service.
 
+New extension authors: start with the [Create an Atlas IDE extension tutorial](creating-an-extension.md).
+
 ## Current implementation
 
 | Capability | Status |

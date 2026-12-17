@@ -1,13 +1,11 @@
 # Maintainer: Atlas IDE Project
-pkgname=atlas-ide-bin
+pkgname=atlas-ide
 pkgver=2.0.0
 pkgrel=1
 pkgdesc='Desktop development environment for Atlas IDE'
 arch=('x86_64')
 url='https://github.com/pradeepkumar0404/Atlas-IDE'
 license=('unknown')
-provides=('atlas-ide')
-conflicts=('atlas-ide')
 depends=(
   'alsa-lib' 'at-spi2-core' 'cairo' 'dbus' 'expat' 'gcc-libs' 'glib2' 'glibc'
   'gtk3' 'libsecret' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext'

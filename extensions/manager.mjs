@@ -405,6 +405,9 @@ export class ExtensionManager {
     if (this.runtimes.has(record.id)) return;
     const entryPath = path.resolve(extDir, manifest.entryPoint);
     const storage = path.join(this.storageDir, record.id);
+    const sandboxRuntime = '/opt/atlas-runtime';
+    const sandboxExecutable = `${sandboxRuntime}/${path.basename(process.execPath)}`;
+    const bundledElectron = Boolean(process.versions.electron);
     await fs.mkdir(storage, { recursive: true });
     const nodeVersion = process.versions.node.split('.').map(Number);
     if (nodeVersion[0] < 22 || (nodeVersion[0] === 22 && nodeVersion[1] < 13)) throw new Error('Extension isolation requires Node.js 22.13 or newer');
@@ -413,6 +416,7 @@ export class ExtensionManager {
     if (record.permissions?.includes('process') && !useBubblewrap) throw new Error('Process permission requires Linux Bubblewrap isolation on this platform.');
     const hostManifest = { ...manifest, _atlasWorkspace: record.permissions?.includes('workspace.read') ? (useBubblewrap ? '/opt/atlas-workspace' : workspace) : null, _atlasStorage: useBubblewrap ? '/opt/atlas-storage' : storage };
     const flags = ['--permission', `--allow-fs-read=${entryPath}`, `--allow-fs-read=${extDir}`, `--allow-fs-read=${HOST}`, `--allow-fs-read=${SDK_PACKAGE}`, `--allow-fs-write=${storage}`];
+    if (process.versions.electron && process.resourcesPath) flags.push(`--allow-fs-read=${process.resourcesPath}`);
     if (record.permissions?.includes('workspace.read')) flags.push(`--allow-fs-read=${workspace}`);
     if (record.permissions?.includes('workspace.write')) flags.push(`--allow-fs-write=${workspace}`);
     const args = [...flags, HOST, entryPath, JSON.stringify(hostManifest)];
@@ -423,17 +427,26 @@ export class ExtensionManager {
         '--die-with-parent', '--new-session', '--unshare-user', '--unshare-pid', '--unshare-net',
         '--ro-bind', '/usr', '/usr', '--ro-bind', '/usr/lib', '/lib', '--ro-bind', '/usr/lib', '/lib64', '--ro-bind', '/etc', '/etc',
         '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp',
-        '--dir', '/opt', '--dir', '/opt/atlas-workspace', '--dir', '/opt/atlas-sdk', '--dir', '/opt/atlas-sdk/@atlas-ide', '--ro-bind', SDK_PACKAGE, '/opt/atlas-sdk/@atlas-ide/extension-api', '--ro-bind', extDir, '/opt/atlas-extension', '--bind', storage, '/opt/atlas-storage', '--ro-bind', HOST, '/opt/atlas-host.cjs',
+        '--dir', '/opt', '--dir', '/opt/atlas-workspace', '--dir', '/opt/atlas-sdk', '--dir', '/opt/atlas-sdk/@atlas-ide', '--ro-bind', SDK_PACKAGE, '/opt/atlas-sdk/@atlas-ide/extension-api',
+        ...(bundledElectron ? ['--ro-bind', path.dirname(process.execPath), sandboxRuntime] : []),
+        '--ro-bind', extDir, '/opt/atlas-extension', '--bind', storage, '/opt/atlas-storage', '--ro-bind', HOST, '/opt/atlas-host.cjs',
         ...(record.permissions?.includes('workspace.write') ? ['--bind', workspace, '/opt/atlas-workspace'] : record.permissions?.includes('workspace.read') ? ['--ro-bind', workspace, '/opt/atlas-workspace'] : []),
         '--setenv', 'HOME', '/opt/atlas-storage', '--setenv', 'TMPDIR', '/tmp',
-        '--chdir', '/opt/atlas-extension', '--', process.execPath,
+        ...(process.versions.electron ? ['--setenv', 'ELECTRON_RUN_AS_NODE', '1'] : []),
+        '--chdir', '/opt/atlas-extension', '--', bundledElectron ? sandboxExecutable : process.execPath,
         '--permission', '--allow-fs-read=/opt/atlas-extension', '--allow-fs-read=/opt/atlas-host.cjs', '--allow-fs-read=/opt/atlas-sdk', '--allow-fs-write=/opt/atlas-storage',
+        ...(process.versions.electron ? ['--allow-fs-read=/opt/atlas-runtime/resources'] : []),
         ...(record.permissions?.includes('workspace.read') ? ['--allow-fs-read=/opt/atlas-workspace'] : []),
         ...(record.permissions?.includes('workspace.write') ? ['--allow-fs-write=/opt/atlas-workspace'] : []),
         '/opt/atlas-host.cjs', path.join('/opt/atlas-extension', manifest.entryPoint), JSON.stringify(hostManifest),
       ];
     }
-    const child = spawn(executable, executableArgs, { cwd: extDir, env: { PATH: process.env.PATH || (process.platform==='win32'?`${process.env.SystemRoot||'C:\\Windows'}\\System32`:process.platform==='darwin'?'/usr/bin:/bin:/usr/local/bin':'/usr/bin:/bin'), NODE_PATH: useBubblewrap ? '/opt/atlas-sdk' : path.dirname(path.dirname(SDK_PACKAGE)) }, stdio: ['pipe', 'pipe', 'pipe', 'pipe'] });
+    const childEnv = {
+      PATH: process.env.PATH || (process.platform === 'win32' ? `${process.env.SystemRoot || 'C:\\Windows'}\\System32` : process.platform === 'darwin' ? '/usr/bin:/bin:/usr/local/bin' : '/usr/bin:/bin'),
+      NODE_PATH: useBubblewrap ? '/opt/atlas-sdk' : path.dirname(path.dirname(SDK_PACKAGE)),
+      ...(process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
+    };
+    const child = spawn(executable, executableArgs, { cwd: extDir, env: childEnv, stdio: ['pipe', 'pipe', 'pipe', 'pipe'] });
     const runtime = { child, manifest, contributions: manifest.contributes, events: new Set(), pending: new Map(), nextId: 1, logs: this.logs.get(record.id) || [], stopping: false };
     this.runtimes.set(record.id, runtime);
     this.logs.set(record.id, runtime.logs);

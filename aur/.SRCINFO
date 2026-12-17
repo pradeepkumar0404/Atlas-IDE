@@ -1,4 +1,4 @@
-pkgbase = atlas-ide-bin
+pkgbase = atlas-ide
 	pkgdesc = Desktop development environment for Atlas IDE
 	pkgver = 2.0.0
 	pkgrel = 1
@@ -32,9 +32,7 @@ pkgbase = atlas-ide-bin
 	depends = systemd-libs
 	depends = util-linux-libs
 	depends = xdg-utils
-	provides = atlas-ide
-	conflicts = atlas-ide
 	source = Atlas-IDE-2.0.0-linux-x86_64.pacman::https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.pacman
 	sha256sums = ed2e095322ca0426aef4ac71dd3c87c9d02024e09ecb01c1d4cd9ca3a896a1a2
 
-pkgname = atlas-ide-bin
+pkgname = atlas-ide

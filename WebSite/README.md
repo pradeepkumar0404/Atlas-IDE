@@ -1,13 +1,12 @@
 # Atlas IDE website
 
-Static GitHub Pages landing page and public release download links for Atlas IDE.
+Static Atlas IDE landing page and extension authoring guide, hosted on Cloudflare Pages.
 
-- Main page: `index.html`
-- Responsive stylesheet: `styles.css`
-- Mobile navigation and platform selection: `site.js`
-- Sanitized IDE preview: `ide-preview.png`
-
-The page is served from this repository root with the GitHub Pages workflow in `.github/workflows/deploy-website.yml`.
+- Production site: https://atlas-ide.pages.dev/
+- Landing page: `index.html`
+- Extension authoring guide: `extensions.html`
+- Screenshots: `images/`
+- Logo and favicon: `logo.png`
 
 ## Preview locally
 
@@ -19,6 +18,16 @@ python -m http.server 8000
 
 Then open http://127.0.0.1:8000.
 
-## Releases
+## Deploy to Cloudflare Pages
 
-The Windows and Linux buttons link to the public v2.0.0 assets in the Atlas-IDE Releases page. Update those URLs in `index.html` when publishing later releases.
+The Cloudflare Pages project is `atlas-ide`. Authenticate Wrangler, then deploy this folder from the repository root:
+
+```bash
+npx wrangler pages deploy WebSite --project-name atlas-ide
+```
+
+For GitHub Actions deployment, add `CLOUDFLARE_API_TOKEN` (Pages edit permission) and `CLOUDFLARE_ACCOUNT_ID` as repository secrets, then run the **Deploy Atlas IDE website** workflow manually.
+
+## Downloads
+
+The page links to the public v2.0.0 GitHub release assets. Update the links in `index.html` when a new release is published. The RPM and current Linux packages are x86_64; Windows x64 and ARM64 installers are listed separately.
