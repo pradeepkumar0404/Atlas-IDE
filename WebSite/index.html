@@ -151,12 +151,12 @@
 
   <dialog class="linux-dialog" id="linux-download-dialog" aria-labelledby="linux-dialog-title">
     <div class="dialog-head"><div><div class="eyebrow"><i></i> LINUX DOWNLOADS</div><h2 id="linux-dialog-title">Choose your package.</h2><p>Choose the package for your Linux distribution. These v2.0.0 builds are for x86_64 PCs.</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close">×</button></div>
-    <div class="linux-choice-grid">
-      <article><b>Ubuntu / Debian</b><p>Download the <code>.deb</code>, then open it or install from a terminal:</p><code class="install-command">sudo apt install ./Atlas-IDE-2.0.0-linux-amd64.deb</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-amd64.deb">Download .deb ↗</a></article>
-      <article><b>Fedora / RHEL</b><p>Download the <code>.rpm</code> package, then install it with DNF:</p><code class="install-command">sudo dnf install ./Atlas-IDE-2.0.0-linux-x86_64.rpm</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.rpm">Download .rpm ↗</a></article>
-      <article><b>Arch Linux</b><p>Download the package and install it with pacman:</p><code class="install-command">sudo pacman -U ./Atlas-IDE-2.0.0-linux-x86_64.pacman</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.pacman">Download .pacman ↗</a></article>
-      <article><b>Any Linux distribution</b><p>AppImage is portable. Make it executable, then launch it:</p><code class="install-command">chmod +x Atlas-IDE-2.0.0-linux-x86_64.AppImage</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.AppImage">Download AppImage ↗</a></article>
-    </div>
+    <label class="linux-select-label" for="linux-distro">1. Choose your Linux type</label>
+    <div class="linux-select-wrap"><select id="linux-distro"><option value="" selected disabled>Select a distribution or package type</option><option value="debian">Ubuntu / Debian (.deb)</option><option value="fedora">Fedora / RHEL (.rpm)</option><option value="arch">Arch Linux (.pacman)</option><option value="appimage">Other Linux distribution (AppImage)</option></select><span aria-hidden="true">⌄</span></div>
+    <section class="linux-download-result" id="linux-download-result" aria-live="polite" hidden>
+      <div><span class="result-step">2. YOUR DOWNLOAD</span><h3 id="linux-result-title">Choose a Linux type</h3><p id="linux-result-copy">Select an option above to see the matching package and install command.</p><code id="linux-install-command" class="install-command"></code></div>
+      <a id="linux-download-button" class="button button-primary" href="#" download><span>Download package</span><span aria-hidden="true">↓</span></a>
+    </section>
     <p class="dialog-footnote">All current Linux downloads are x86_64. Linux ARM packages are not available in this release. For Windows ARM64, use the separate Windows ARM64 installer.</p>
   </dialog>
 
