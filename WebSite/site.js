@@ -1,8 +1,22 @@
 const navToggle = document.querySelector('#navToggle');
 const siteNav = document.querySelector('#siteNav');
 const year = document.querySelector('#year');
+const linuxDialog = document.querySelector('#linux-download-dialog');
 
 if (year) year.textContent = String(new Date().getFullYear());
+
+document.querySelectorAll('[data-linux-picker]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!linuxDialog?.showModal) return;
+    event.preventDefault();
+    linuxDialog.showModal();
+  });
+});
+
+linuxDialog?.querySelector('[data-close-dialog]')?.addEventListener('click', () => linuxDialog.close());
+linuxDialog?.addEventListener('click', event => {
+  if (event.target === linuxDialog) linuxDialog.close();
+});
 
 navToggle?.addEventListener('click', () => {
   const open = navToggle.getAttribute('aria-expanded') !== 'true';
@@ -37,7 +51,7 @@ const revealObserver = 'IntersectionObserver' in window
     }), { threshold: 0.12 })
   : null;
 
-document.querySelectorAll('.feature-card, .language-panel, .download-section').forEach(element => {
+document.querySelectorAll('.feature-card, .language-panel, .download-section, .gallery-item, .workflow-grid article, .section-heading').forEach(element => {
   element.classList.add('reveal');
   if (revealObserver) revealObserver.observe(element);
   else element.classList.add('visible');

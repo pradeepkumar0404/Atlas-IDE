@@ -3,6 +3,7 @@
 Static Atlas IDE landing page and extension authoring guide, hosted on Cloudflare Pages.
 
 - Production site: https://atlas-ide.pages.dev/
+- Extension marketplace: https://atlas-ide-marketplace.pages.dev/
 - Landing page: `index.html`
 - Extension authoring guide: `extensions.html`
 - Screenshots: `images/`

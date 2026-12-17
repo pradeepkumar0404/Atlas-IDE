@@ -26,6 +26,7 @@
       <a href="#features">Features</a>
       <a href="#screenshots">Screenshots</a>
       <a href="./extensions.html">Extension docs</a>
+      <a href="https://atlas-ide-marketplace.pages.dev/">Marketplace <span>↗</span></a>
       <a href="#download">Downloads</a>
       <a class="nav-github" href="https://github.com/pradeepkumar0404/Atlas-IDE" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
     </nav>
@@ -39,7 +40,7 @@
         <p>A desktop workspace for code, Markdown notes, linked knowledge, source control, terminals, and local web previews.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-x64.exe" data-platform="windows"><span class="button-icon">⊞</span><span><b>Download for Windows</b><small>Windows 10/11 · x64 installer</small></span><span class="button-arrow">↓</span></a>
-          <a class="button button-secondary" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.AppImage" data-platform="linux"><span class="button-icon">↓</span><span><b>Download for Linux</b><small>AppImage · x86_64</small></span><span class="button-arrow">↓</span></a>
+          <a class="button button-secondary" href="#linux-download-dialog" data-linux-picker data-platform="linux"><span class="button-icon">↓</span><span><b>Download for Linux</b><small>Choose your Linux package</small></span><span class="button-arrow">↓</span></a>
         </div>
         <a class="text-link" href="#download">See all Windows and Linux packages <span>↘</span></a>
         <div class="hero-meta"><span><i></i> Windows & Linux</span><span>Free to download</span><span>Local projects stay on your device</span></div>
@@ -89,6 +90,7 @@
           <div class="feature-top"><span class="feature-index">05 / EXTENSIONS</span><span class="feature-mark">◇</span></div>
           <h3>Extend Atlas with an SDK.</h3><p>Create local extensions with commands, toolbar actions, panels, settings, language tools, themes, and more.</p>
           <a href="./extensions.html" class="text-link">Read the extension guide <span>↗</span></a>
+          <a href="https://atlas-ide-marketplace.pages.dev/" class="text-link marketplace-link">Explore the extension marketplace <span>↗</span></a>
         </article>
         <article class="feature-card feature-layout">
           <div class="feature-top"><span class="feature-index">06 / WORKSPACE</span><span class="feature-mark">▤</span></div>
@@ -123,6 +125,15 @@
       </div>
     </section>
 
+    <section class="workflow-section page-width" aria-labelledby="workflow-title">
+      <div class="section-heading"><div class="eyebrow"><i></i> A SIMPLE WORKFLOW</div><h2 id="workflow-title">From project to<br><span>finished preview.</span></h2><p>Atlas keeps the steps of everyday development close together, so you can focus on the work instead of switching windows.</p></div>
+      <div class="workflow-grid">
+        <article><span>01</span><h3>Open a workspace</h3><p>Choose a project folder and use the navigator to move through files, folders, notes, and source control.</p><div class="workflow-image"><img src="./images/project-navigation.png" alt="The project navigator listing a workspace and its files" loading="lazy" width="282" height="200"></div></article>
+        <article><span>02</span><h3>Build and write</h3><p>Edit code or Markdown. Use the integrated terminal and language tools available for your project.</p><div class="workflow-image"><img src="./images/markdown-notes.png" alt="A Markdown note open in Atlas IDE" loading="lazy" width="1848" height="1046"></div></article>
+        <article><span>03</span><h3>Preview and connect</h3><p>Preview supported local web projects in an editor tab, and connect notes with links and a graph.</p><div class="workflow-image"><img src="./images/live-preview.png" alt="A local website displayed in Atlas IDE's preview tab" loading="lazy" width="1860" height="1041"></div></article>
+      </div>
+    </section>
+
     <section class="download-section page-width" id="download">
       <div class="download-intro"><div class="eyebrow"><i></i> ATLAS IDE 2.0.0</div><h2>Choose your<br><span>download.</span></h2><p>Windows installers and Linux packages for the platforms below. All listed Linux builds are x86_64.</p><a class="text-link" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0">Release notes and checksums <span>↗</span></a></div>
       <div class="download-list">
@@ -132,12 +143,23 @@
         <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.rpm"><span class="download-icon linux">↓</span><span><b>Fedora & RHEL</b><small>.rpm package · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
         <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.pacman"><span class="download-icon linux">↓</span><span><b>Arch Linux package</b><small>.pacman package · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
         <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.AppImage"><span class="download-icon linux">↓</span><span><b>Linux AppImage</b><small>Portable application · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <div class="aur-row"><div><b>Arch users: install with paru</b><small>AUR package publication is still pending. After it is published, install with this command.</small></div><code>paru -S atlas-ide</code></div>
+        <div class="aur-row"><div><b>Arch users: install with paru</b><small>AUR package publication is still pending. Until then, use the direct Arch package above.</small></div><code>paru -S atlas-ide</code></div>
       </div>
       <div class="download-footer"><img src="./logo.png" alt="Atlas IDE logo" width="54" height="54"><span>Build with focus.<br><small>Atlas IDE · Version 2.0.0</small></span><a href="./extensions.html">Create an extension <i>↗</i></a></div>
     </section>
   </main>
 
-  <footer class="site-footer page-width"><a class="brand" href="#top"><img src="./logo.png" alt="" width="30" height="30"><span>ATLAS <small>IDE</small></span></a><p>A desktop workspace for code and connected ideas.</p><nav aria-label="Footer"><a href="./extensions.html">Extension documentation</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE">GitHub</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0">Release</a></nav><small>© <span id="year">2026</span> Atlas IDE</small></footer>
+  <dialog class="linux-dialog" id="linux-download-dialog" aria-labelledby="linux-dialog-title">
+    <div class="dialog-head"><div><div class="eyebrow"><i></i> LINUX DOWNLOADS</div><h2 id="linux-dialog-title">Choose your package.</h2><p>Choose the package for your Linux distribution. These v2.0.0 builds are for x86_64 PCs.</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close">×</button></div>
+    <div class="linux-choice-grid">
+      <article><b>Ubuntu / Debian</b><p>Download the <code>.deb</code>, then open it or install from a terminal:</p><code class="install-command">sudo apt install ./Atlas-IDE-2.0.0-linux-amd64.deb</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-amd64.deb">Download .deb ↗</a></article>
+      <article><b>Fedora / RHEL</b><p>Download the <code>.rpm</code> package, then install it with DNF:</p><code class="install-command">sudo dnf install ./Atlas-IDE-2.0.0-linux-x86_64.rpm</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.rpm">Download .rpm ↗</a></article>
+      <article><b>Arch Linux</b><p>Download the package and install it with pacman:</p><code class="install-command">sudo pacman -U ./Atlas-IDE-2.0.0-linux-x86_64.pacman</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.pacman">Download .pacman ↗</a></article>
+      <article><b>Any Linux distribution</b><p>AppImage is portable. Make it executable, then launch it:</p><code class="install-command">chmod +x Atlas-IDE-2.0.0-linux-x86_64.AppImage</code><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.AppImage">Download AppImage ↗</a></article>
+    </div>
+    <p class="dialog-footnote">All current Linux downloads are x86_64. Linux ARM packages are not available in this release. For Windows ARM64, use the separate Windows ARM64 installer.</p>
+  </dialog>
+
+  <footer class="site-footer page-width"><a class="brand" href="#top"><img src="./logo.png" alt="" width="30" height="30"><span>ATLAS <small>IDE</small></span></a><p>A desktop workspace for code and connected ideas.</p><nav aria-label="Footer"><a href="./extensions.html">Extension documentation</a><a href="https://atlas-ide-marketplace.pages.dev/">Extension marketplace</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE">GitHub</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0">Release</a></nav><small>© <span id="year">2026</span> Atlas IDE</small></footer>
 </body>
 </html>
