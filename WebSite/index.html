@@ -3,163 +3,431 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b10">
-  <meta name="description" content="Atlas IDE brings code, Markdown notes, linked knowledge graphs, integrated terminals, Git, and local web previews into one desktop workspace.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Atlas IDE — Code, notes, and previews in one workspace">
-  <meta property="og:description" content="A desktop IDE for building software and connecting your ideas.">
+  <meta name="theme-color" content="#070a10">
+  <meta name="description" content="Atlas IDE brings code, linked Markdown notes, source control, local web previews, and extensions into one desktop workspace.">
+  <meta property="og:title" content="Atlas IDE — Build software. Connect ideas.">
+  <meta property="og:description" content="A desktop workspace for code, notes, and local previews.">
   <meta property="og:image" content="./images/atlas-editor.png">
-  <title>Atlas IDE — Code, notes, and previews in one workspace</title>
+  <title>Atlas IDE — Build software. Connect ideas.</title>
   <link rel="icon" type="image/png" href="./logo.png">
-  <link rel="preconnect" href="https://github.com">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./site.js" defer></script>
+  <style>
+    :root{color-scheme:dark;--bg:#070a10;--panel:rgba(12,18,26,.76);--line:rgba(210,232,245,.13);--text:#f1f6fa;--muted:#a2b0bd;--soft:#70808e;--mint:#78ebc4;--blue:#82b9ff;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,Manrope,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--width:1220px;--ease:cubic-bezier(.2,.8,.2,1)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:84px;overflow-x:clip}body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,select{font:inherit}button{color:inherit}img{display:block;max-width:100%}.wrap{width:min(calc(100% - 64px),var(--width));margin-inline:auto}.webgl-layer{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 73% 43%,rgba(25,114,111,.2),transparent 37%),radial-gradient(ellipse at 16% 11%,rgba(38,61,103,.18),transparent 34%),#070a10;transition:opacity .6s}.webgl-layer canvas{width:100%;height:100%;display:block}.site-header{position:fixed;inset:0 0 auto;z-index:10;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 max(32px,calc((100vw - var(--width))/2));border-bottom:1px solid rgba(230,244,255,.08);background:linear-gradient(180deg,rgba(5,8,12,.9),rgba(5,8,12,.54));backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:850;letter-spacing:.14em}.brand img{width:36px;height:36px;object-fit:contain}.brand small{margin-left:4px;color:#8a9ba8;font:10px var(--mono);letter-spacing:.08em}.site-nav{display:flex;align-items:center;gap:25px;color:#b5c1cc;font-size:11px}.site-nav a{transition:color .2s,transform .2s}.site-nav a:hover{color:white;transform:translateY(-1px)}.site-nav .nav-cta{padding:9px 13px;border:1px solid rgba(120,235,196,.33);border-radius:8px;background:rgba(120,235,196,.08);color:#d9fff1}.nav-toggle{display:none}
+    main{position:relative;z-index:1}.stage{position:relative;min-height:100svh;display:flex;align-items:center;scroll-snap-align:start;padding:125px 0 70px;isolation:isolate}.stage:before{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(90deg,rgba(7,10,16,.95) 2%,rgba(7,10,16,.78) 39%,rgba(7,10,16,.16) 82%,rgba(7,10,16,.12)),linear-gradient(0deg,rgba(7,10,16,.74),transparent 32%,rgba(7,10,16,.18));pointer-events:none}.stage-inner{width:min(calc(100% - 64px),var(--width));margin:auto}.hero{min-height:100svh;padding-top:100px}.hero .stage-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:54px}.hero-copy{max-width:570px}.eyebrow{display:flex;align-items:center;gap:10px;color:#b5c2ce;font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.eyebrow i{width:17px;height:1px;background:var(--mint);box-shadow:0 0 16px var(--mint)}.release{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035);color:#d5e0e8;font:9px var(--mono);letter-spacing:.1em}.release b{color:var(--mint);font-weight:500}.hero h1,.section-title{margin:0;font-size:clamp(50px,6.5vw,84px);font-weight:760;line-height:.99;letter-spacing:-.075em}.hero h1 span,.section-title span{background:linear-gradient(105deg,#f1fff9 3%,#83ebc5 52%,#82b8ff 100%);background-clip:text;color:transparent}.hero-copy>p{max-width:490px;margin:25px 0 0;color:#a9b6c2;font-size:15px;line-height:1.85}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.button{min-height:49px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;border:1px solid rgba(120,235,196,.38);border-radius:9px;background:linear-gradient(135deg,#8af1ce,#54cda6);color:#062019;font-size:11px;font-weight:800;box-shadow:0 10px 35px rgba(60,222,168,.16);transition:transform .25s var(--ease),box-shadow .25s,filter .25s}.button:hover{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 15px 45px rgba(60,222,168,.28)}.button-secondary{border-color:var(--line);background:rgba(12,19,28,.77);color:#e8f1f6;box-shadow:none}.button-secondary:hover{border-color:rgba(120,235,196,.36);box-shadow:0 12px 35px #0005}.action-icon{font-size:15px}.hero-link{display:block;margin-top:15px;color:#b9c6d0;font-size:10px}.hero-link:hover,.text-link:hover{color:var(--mint)}.proof-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:34px;color:#8796a3;font:9px var(--mono)}.proof-row span{display:flex;align-items:center;gap:7px}.proof-row i{width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 9px #78ebc4}
+    .hero-art{position:relative;min-height:510px;display:grid;place-items:center;perspective:1000px}.hero-orbit{position:absolute;width:min(96%,540px);aspect-ratio:1;border:1px solid rgba(139,225,225,.14);border-radius:50%;transform:rotateX(66deg) rotateZ(-18deg);box-shadow:0 0 80px rgba(38,198,163,.08),inset 0 0 65px rgba(61,154,176,.06);animation:orbit-drift 16s ease-in-out infinite alternate}.hero-orbit:before,.hero-orbit:after{position:absolute;inset:9%;content:"";border:1px solid rgba(117,179,239,.15);border-radius:50%;transform:rotate(47deg)}.hero-orbit:after{inset:21%;border-color:rgba(120,235,196,.14);transform:rotate(-63deg)}.static-emblem{position:relative;z-index:1;width:min(46%,250px);aspect-ratio:1;display:grid;place-items:center;border:1px solid rgba(174,249,224,.48);border-radius:32%;background:linear-gradient(145deg,rgba(133,243,208,.17),rgba(49,101,129,.13) 58%,rgba(13,22,32,.68));box-shadow:0 0 70px rgba(77,225,185,.22),inset 0 0 45px rgba(117,226,192,.14);transform:rotate(-11deg);backdrop-filter:blur(4px)}.static-emblem img{width:58%;height:58%;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(91,247,197,.26));transform:rotate(11deg)}.art-caption{position:absolute;right:3%;bottom:9%;color:#a9b9c3;font:9px var(--mono);letter-spacing:.08em}.hotspot{position:absolute;z-index:2;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(136,255,217,.7);border-radius:50%;background:rgba(7,17,22,.8);color:var(--mint);font-size:13px;box-shadow:0 0 0 6px rgba(120,235,196,.07),0 0 30px #62e3c080;cursor:pointer;transition:transform .25s,background .25s}.hotspot:hover,.hotspot:focus-visible{transform:scale(1.14);background:#12352f;outline:none}.hotspot[data-tip]:hover:after,.hotspot[data-tip]:focus-visible:after{position:absolute;top:43px;left:50%;width:max-content;max-width:210px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#0c151c;color:#e6f3ef;content:attr(data-tip);font:10px var(--sans);transform:translateX(-50%)}.hotspot.one{top:28%;left:23%}.hotspot.two{top:58%;right:19%}.hotspot.three{bottom:20%;left:34%}.scroll-cue{position:absolute;bottom:24px;left:50%;display:flex;align-items:center;gap:9px;color:#84939f;font:8px var(--mono);letter-spacing:.14em;transform:translateX(-50%)}.scroll-cue:after{width:22px;height:1px;background:var(--mint);content:"";animation:cue 1.6s ease-in-out infinite}
+    .stage-content{max-width:700px}.stage-heading{margin-bottom:30px}.stage-heading .eyebrow{margin-bottom:19px}.stage-heading .section-title{font-size:clamp(43px,6vw,74px)}.stage-heading>p{max-width:590px;margin:18px 0 0;color:#a9b7c2;font-size:13px;line-height:1.85}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.feature-card{min-height:188px;padding:17px;border:1px solid rgba(206,229,242,.12);border-radius:12px;background:linear-gradient(145deg,rgba(14,23,32,.82),rgba(8,13,20,.75));box-shadow:0 18px 45px rgba(0,0,0,.19);backdrop-filter:blur(10px);transform-style:preserve-3d;transition:transform .32s var(--ease),border-color .3s,box-shadow .3s}.feature-card:hover{transform:translateY(-5px) rotateX(2deg) rotateY(-2deg);border-color:rgba(120,235,196,.38);box-shadow:0 25px 60px #0006}.card-icon{width:29px;height:29px;display:grid;place-items:center;margin-bottom:16px;border:1px solid rgba(120,235,196,.23);border-radius:8px;background:rgba(120,235,196,.07);color:var(--mint);font:13px var(--mono)}.feature-card h3{margin:0 0 6px;font-size:12px}.feature-card p{margin:0;color:#9baab5;font-size:10px;line-height:1.75}.features-note{margin-top:18px;color:#8897a4;font-size:10px}.showcase-layout{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:44px}.showcase-copy{max-width:440px}.showcase-copy .text-link{display:inline-flex;margin-top:20px;color:var(--mint);font-size:11px}.showcase-grid{display:grid;grid-template-columns:1.35fr .8fr;gap:12px;align-items:start}.shot{overflow:hidden;margin:0;border:1px solid rgba(208,231,244,.16);border-radius:12px;background:rgba(9,14,21,.78);box-shadow:0 22px 65px #0008;transform:perspective(1100px) rotateY(-3deg);transition:transform .45s var(--ease),border-color .3s}.shot:hover{transform:perspective(1100px) rotateY(0) translateY(-4px);border-color:rgba(120,235,196,.38)}.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top}.shot figcaption{padding:11px 13px;border-top:1px solid var(--line)}.shot figcaption b,.shot figcaption small{display:block}.shot figcaption b{font-size:10px}.shot figcaption small{margin-top:3px;color:#94a3af;font-size:9px}.showcase-grid .shot:first-child{grid-row:span 2}.showcase-grid .shot:first-child img{aspect-ratio:1.5;object-fit:cover}.showcase-grid .shot:nth-child(3){grid-column:2}
+    .contact-layout{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:60px}.contact-panel{padding:24px;border:1px solid rgba(204,230,241,.15);border-radius:14px;background:linear-gradient(145deg,rgba(15,24,33,.85),rgba(8,13,19,.82));box-shadow:0 28px 90px #0007;backdrop-filter:blur(12px)}.contact-panel h3{margin:0 0 8px;font-size:16px}.contact-panel>p{margin:0 0 20px;color:#9daab6;font-size:11px;line-height:1.8}.contact-links{display:grid;gap:9px}.contact-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.025);color:#e6eef3;font-size:10px;transition:transform .2s,border-color .2s}.contact-link:hover{transform:translateX(3px);border-color:rgba(120,235,196,.36)}.contact-link span:last-child{color:var(--mint)}.download-options{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}.download-options .button{min-height:42px}.site-footer{position:relative;z-index:1;display:flex;align-items:center;gap:16px;min-height:80px;padding:17px max(32px,calc((100vw - var(--width))/2));border-top:1px solid var(--line);background:#070a10;color:#93a0ab;font-size:9px}.site-footer .brand img{width:27px;height:27px}.site-footer .brand{color:#e8eef2;font-size:10px}.site-footer nav{display:flex;flex-wrap:wrap;gap:15px;margin-left:auto}.site-footer nav a:hover{color:white}.site-footer>small{white-space:nowrap}
+    .linux-dialog{width:min(600px,calc(100% - 28px));max-height:88vh;overflow:auto;padding:25px;border:1px solid rgba(160,219,213,.24);border-radius:17px;background:linear-gradient(145deg,#111b25,#080d13);color:var(--text);box-shadow:0 30px 110px #000c}.linux-dialog::backdrop{background:rgba(2,5,9,.8);backdrop-filter:blur(9px)}.dialog-head{display:flex;justify-content:space-between;gap:20px}.dialog-head h2{margin:12px 0 7px;font-size:27px;letter-spacing:-.05em}.dialog-head p{max-width:470px;margin:0;color:#9eacb8;font-size:10px;line-height:1.7}.dialog-close{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#ffffff08;color:#e8f2f6;font-size:20px;cursor:pointer}.linux-select-label{display:block;margin-top:24px;color:#e2edf2;font-size:10px;font-weight:700}.linux-select-wrap{position:relative;margin-top:8px}.linux-select-wrap select{width:100%;height:50px;appearance:none;padding:0 42px 0 13px;border:1px solid rgba(255,255,255,.14);border-radius:9px;outline:0;background:#0a1118;color:#eff6f8;font-size:11px}.linux-select-wrap select:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(120,235,196,.09)}.linux-select-wrap option{background:#0a1118;color:#eff6f8}.select-chevron{position:absolute;top:50%;right:14px;color:var(--mint);pointer-events:none;transform:translateY(-50%)}.linux-result[hidden]{display:none}.linux-result{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin-top:12px;padding:15px;border:1px solid rgba(120,235,196,.2);border-radius:10px;background:linear-gradient(130deg,rgba(58,135,116,.13),rgba(13,21,29,.82));animation:result-in .3s var(--ease)}.result-label{color:#91a3ae;font:8px var(--mono);letter-spacing:.12em}.linux-result h3{margin:4px 0;font-size:13px}.linux-result p{margin:0 0 8px;color:#a1afb9;font-size:9px;line-height:1.65}.install-command{display:block;max-width:100%;overflow:auto;padding:8px;border:1px solid rgba(255,255,255,.07);border-radius:6px;background:#070b0f;color:#bdebdc;font:8px var(--mono);white-space:nowrap}.linux-result .button{min-height:41px;padding:0 12px;font-size:9px;white-space:nowrap}.dialog-note{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:#91a0ad;font-size:9px;line-height:1.7}
+    .motion-toggle,.view-tools{position:fixed;right:16px;bottom:15px;z-index:12;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(216,235,245,.14);border-radius:9px;background:rgba(7,12,18,.78);color:#adbac4;font:9px var(--mono);backdrop-filter:blur(14px)}.motion-toggle{right:auto;left:16px;cursor:pointer}.motion-toggle[aria-pressed="true"],.view-tools button[aria-pressed="true"]{border-color:rgba(120,235,196,.42);color:var(--mint)}.view-tools button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}.view-tools-separator{width:1px;height:12px;background:var(--line)}.view-tools[hidden],body.static-mode #wire-toggle{display:none}.hero-art{touch-action:pan-y}.hotspot[data-tip]:hover:after,.hotspot[data-tip]:focus-visible:after{position:absolute;top:43px;left:50%;width:max-content;max-width:210px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#0c151c;color:#e6f3ef;content:attr(data-tip);font:10px var(--sans);transform:translateX(-50%)}.motion-toggle:focus-visible,.view-tools button:focus-visible,.hotspot:focus-visible,.dialog-close:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+    body.static-mode .webgl-layer{opacity:0}body.static-mode .hero-art{background:radial-gradient(circle,rgba(73,198,164,.16),transparent 66%)}body.static-mode .hero-orbit{animation:none;box-shadow:0 0 70px rgba(38,198,163,.08)}body.motion-off *,body.motion-off *:before,body.motion-off *:after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .motion-toggle,.view-tools{position:fixed;right:16px;bottom:15px;z-index:12;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(216,235,245,.14);border-radius:9px;background:rgba(7,12,18,.78);color:#adbac4;font:9px var(--mono);backdrop-filter:blur(14px)}.motion-toggle{right:auto;left:16px;cursor:pointer}.motion-toggle[aria-pressed="true"],.view-tools button[aria-pressed="true"]{border-color:rgba(120,235,196,.42);color:var(--mint)}.view-tools button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}.view-tools-separator{width:1px;height:12px;background:var(--line)}.view-tools[hidden],body.static-mode #wire-toggle{display:none}.hero-art{touch-action:pan-y}
+    @keyframes orbit-drift{from{transform:rotateX(66deg) rotateZ(-25deg) scale(.97)}to{transform:rotateX(66deg) rotateZ(28deg) scale(1.04)}}@keyframes cue{0%,100%{opacity:.3;transform:scaleX(.6);transform-origin:left}50%{opacity:1;transform:scaleX(1)}}@keyframes result-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:950px){.hero .stage-inner{grid-template-columns:1fr 1fr;gap:20px}.hero-art{min-height:420px}.hero h1{font-size:clamp(52px,8vw,78px)}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.showcase-layout{grid-template-columns:.68fr 1.32fr;gap:25px}.site-nav{gap:15px}}
+    @media(max-width:720px){html{scroll-snap-type:y proximity}.wrap,.stage-inner{width:min(calc(100% - 36px),560px)}.site-header{height:64px;padding:0 18px}.brand img{width:31px;height:31px}.nav-toggle{width:36px;height:36px;display:grid;place-content:center;gap:4px;border:1px solid var(--line);border-radius:8px;background:#ffffff08}.nav-toggle span{width:15px;height:1px;background:#e9f2f5}.site-nav{position:absolute;top:63px;right:9px;left:9px;display:none;align-items:stretch;gap:0;padding:8px;border:1px solid var(--line);border-radius:11px;background:rgba(7,12,18,.97);box-shadow:0 18px 55px #0009}.site-nav.open{display:grid}.site-nav a{padding:11px;border-radius:6px}.site-nav .nav-cta{margin-top:5px}.stage{min-height:100svh;padding:100px 0 70px}.hero{padding-top:94px}.hero .stage-inner{display:flex;flex-direction:column;align-items:stretch;gap:5px}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(53px,13vw,76px)}.hero-copy>p{max-width:460px;margin-top:17px;font-size:12px}.release{margin-bottom:17px}.actions{margin-top:22px}.button{min-height:45px;padding:0 12px;font-size:10px}.hero-art{min-height:290px;margin-top:-5px}.hero-orbit{width:min(80%,330px)}.static-emblem{width:34%;max-width:145px;border-radius:26%}.hotspot{width:28px;height:28px;font-size:11px}.hotspot.one{top:23%;left:24%}.hotspot.two{top:54%;right:21%}.hotspot.three{bottom:13%;left:38%}.art-caption{bottom:2%;font-size:7px}.scroll-cue{display:none}.stage-heading .section-title{font-size:clamp(43px,10vw,62px)}.stage-heading>p{font-size:11px}.feature-grid{grid-template-columns:1fr 1fr;gap:8px}.feature-card{min-height:160px;padding:13px}.feature-card h3{font-size:11px}.feature-card p{font-size:9px}.card-icon{width:26px;height:26px;margin-bottom:11px}.features-note{font-size:9px}.showcase-layout{display:block}.showcase-copy{margin-bottom:24px}.showcase-grid{gap:8px}.shot{border-radius:8px}.shot figcaption{padding:8px}.shot figcaption b{font-size:9px}.shot figcaption small{font-size:8px}.contact-layout{display:block}.contact-panel{margin-top:25px;padding:18px}.stage-footer-space{height:15px}.site-footer{flex-wrap:wrap;padding:16px 18px;gap:11px}.site-footer>p{flex:1;text-align:right}.site-footer nav{order:3;width:100%;margin:3px 0 0;gap:12px}.site-footer>small{margin-left:auto}.linux-result{grid-template-columns:1fr}.linux-result .button{width:100%;justify-content:space-between}}
+    @media(max-width:390px){.feature-grid{grid-template-columns:1fr}.feature-card{min-height:132px}.actions{display:grid;grid-template-columns:1fr}.hero-art{min-height:250px}.showcase-grid{grid-template-columns:1fr}.showcase-grid .shot:first-child{grid-row:auto}.showcase-grid .shot:nth-child(3){grid-column:auto}.showcase-grid .shot img,.showcase-grid .shot:first-child img{aspect-ratio:16/9}.proof-row{gap:8px 12px;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.hero-orbit{animation:none}.shot,.feature-card{transform:none!important}}
+  </style>
 </head>
 <body>
+  <div class="webgl-layer" aria-hidden="true"><canvas id="atlas-canvas"></canvas></div>
   <header class="site-header">
-    <a class="brand" href="#top" aria-label="Atlas IDE home">
-      <img src="./logo.png" width="38" height="38" alt="">
-      <span>ATLAS <small>IDE</small></span>
-    </a>
-    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation"><span></span><span></span></button>
-    <nav class="site-nav" id="siteNav" aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="#screenshots">Screenshots</a>
-      <a href="./extensions.html">Extension docs</a>
-      <a href="https://atlas-ide-marketplace.pages.dev/">Marketplace <span>↗</span></a>
-      <a href="#download">Downloads</a>
-      <a class="nav-github" href="https://github.com/pradeepkumar0404/Atlas-IDE" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-    </nav>
+    <a class="brand" href="#hero" aria-label="Atlas IDE home"><img src="./logo.png" alt=""><span>ATLAS <small>IDE</small></span></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="./extensions.html">Extension guide</a><a href="https://atlas-ide-marketplace.pages.dev/">Marketplace ↗</a><a class="nav-cta" href="#contact">Download Atlas</a></nav>
   </header>
-
-  <main id="top">
-    <section class="hero page-width">
-      <div class="hero-copy">
-        <div class="release-pill"><i></i> ATLAS IDE <b>VERSION 2.0.0</b></div>
-        <h1>Build software.<br><span>Connect ideas.</span></h1>
-        <p>A desktop workspace for code, Markdown notes, linked knowledge, source control, terminals, and local web previews.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-x64.exe" data-platform="windows"><span class="button-icon">⊞</span><span><b>Download for Windows</b><small>Windows 10/11 · x64 installer</small></span><span class="button-arrow">↓</span></a>
-          <a class="button button-secondary" href="#linux-download-dialog" data-linux-picker data-platform="linux"><span class="button-icon">↓</span><span><b>Download for Linux</b><small>Choose your Linux package</small></span><span class="button-arrow">↓</span></a>
+  <main>
+    <section class="stage hero" id="hero" data-scene="0">
+      <div class="stage-inner">
+        <div class="hero-copy">
+          <div class="release"><span>ATLAS IDE</span><b>VERSION 2.0.0</b></div>
+          <h1>Build software.<br><span>Connect ideas.</span></h1>
+          <p>Code, linked notes, source control, local web previews, and extensions in one focused desktop workspace.</p>
+          <div class="actions"><a class="button" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-x64.exe"><span class="action-icon">⊞</span> Download for Windows</a><button class="button button-secondary" type="button" data-open-linux><span class="action-icon">↓</span> Download for Linux</button></div>
+          <a class="hero-link" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0">View release notes and checksums ↗</a>
+          <div class="proof-row"><span><i></i> Windows & Linux</span><span>Free to download</span><span>Local-first workspace</span></div>
         </div>
-        <a class="text-link" href="#download">See all Windows and Linux packages <span>↘</span></a>
-        <div class="hero-meta"><span><i></i> Windows & Linux</span><span>Free to download</span><span>Local projects stay on your device</span></div>
+        <div class="hero-art" aria-label="Atlas IDE logo rendered as an interactive 3D centerpiece">
+          <div class="hero-orbit"></div><div class="static-emblem"><img src="./logo.png" alt="Atlas IDE logo"></div>
+          <button class="hotspot one" type="button" data-target="#features" data-tip="Code editor and tools" aria-label="Explore code editor features">⌘</button>
+          <button class="hotspot two" type="button" data-target="#showcase" data-tip="Preview projects in an editor tab" aria-label="Explore web preview">◫</button>
+          <button class="hotspot three" type="button" data-target="#features" data-tip="Linked Markdown notes and graph" aria-label="Explore linked notes">↗</button>
+          <span class="art-caption">A WORKSPACE FOR BUILDING AND THINKING</span>
+        </div>
       </div>
-      <div class="hero-shot">
-        <div class="shot-glow"></div>
-        <div class="shot-frame">
-          <div class="frame-bar"><div class="traffic"><i></i><i></i><i></i></div><span><img src="./logo.png" alt="" width="15" height="15"> Atlas IDE <small>· workspace</small></span><span class="frame-pill">2.0.0</span></div>
-          <img src="./images/atlas-editor.png" alt="Atlas IDE showing a source editor, project tree, integrated terminal, and inspector" width="1849" height="1053" fetchpriority="high">
+      <a class="scroll-cue" href="#features">SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="stage" id="features" data-scene="1">
+      <div class="stage-inner stage-content">
+        <div class="stage-heading"><div class="eyebrow"><i></i> FOUR TOOLS, ONE WORKSPACE</div><h2 class="section-title">Keep your flow.<br><span>Keep your context.</span></h2><p>Move from writing code to understanding it, documenting it, and seeing it run without losing your place.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="card-icon">⌘</div><h3>Code and navigate</h3><p>Work across project files with tabs, syntax coloring, search, symbols, and language tools.</p></article>
+          <article class="feature-card"><div class="card-icon">›_</div><h3>Run and build</h3><p>Use the integrated terminal and project actions. Commands depend on your toolchain and project setup.</p></article>
+          <article class="feature-card"><div class="card-icon">▤</div><h3>Link your notes</h3><p>Write Markdown, link notes, follow backlinks, and see connections in a graph.</p></article>
+          <article class="feature-card"><div class="card-icon">◫</div><h3>Preview local sites</h3><p>Open supported HTML and PHP projects in an editor tab using the Live Server extension.</p></article>
+          <article class="feature-card"><div class="card-icon">⌥</div><h3>Track your source</h3><p>Keep Git and workspace status close to the files and tools you are using.</p></article>
+          <article class="feature-card"><div class="card-icon">◇</div><h3>Extend Atlas</h3><p>Create local extension packages with the Atlas SDK, or browse published listings.</p></article>
         </div>
-        <div class="shot-label"><span></span> Your project, editor, and tools in one window</div>
+        <p class="features-note">Language intelligence and build commands depend on the project configuration and tools installed on your computer.</p>
       </div>
     </section>
 
-    <section class="signal-bar" aria-label="Atlas IDE capabilities">
-      <span>01 <b>Code editor</b></span><i></i><span>02 <b>Markdown notes</b></span><i></i><span>03 <b>Knowledge graph</b></span><i></i><span>04 <b>Live web preview</b></span><i></i><span>05 <b>Local extensions</b></span>
-    </section>
-
-    <section class="features page-width" id="features">
-      <div class="section-heading">
-        <div class="eyebrow"><i></i> ONE DESKTOP WORKSPACE</div>
-        <h2>Everything you need<br>to <span>keep moving.</span></h2>
-        <p>Move between a code project, a study notebook, and a running web page without losing your place.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card feature-code">
-          <div class="feature-top"><span class="feature-index">01 / EDITOR</span><span class="feature-mark">⌘</span></div>
-          <h3>Code with context.</h3><p>Work with project navigation, tabs, syntax highlighting, language tools, search, source control, and an integrated terminal close at hand.</p>
-          <div class="code-window" aria-hidden="true"><span>App.jsx</span><code><i>import</i> { <b>useState</b> } <i>from</i> <em>'react'</em>;<br><br><b>function</b> <strong>App</strong>() {<br>&nbsp; <i>return</i> &lt;<strong>Workspace</strong> /&gt;;<br>}</code></div>
-        </article>
-        <article class="feature-card feature-note">
-          <div class="feature-top"><span class="feature-index">02 / MARKDOWN</span><span class="feature-mark">✎</span></div>
-          <h3>Write notes that link.</h3><p>Use Markdown, backlinks, search, and graph view to connect notes and keep reference material next to your projects.</p>
-          <div class="note-pills"><span>[[Networking Basics]]</span><span># security</span><span>Backlinks · Graph</span></div>
-        </article>
-        <article class="feature-card feature-terminal">
-          <div class="feature-top"><span class="feature-index">03 / RUN & BUILD</span><span class="feature-mark">›_</span></div>
-          <h3>See the result nearby.</h3><p>Run supported files and project builds in the IDE, with output and terminal panels in the same workspace.</p>
-          <div class="terminal-sample"><span>fish · project</span><code><i>›</i> npm run build<br><b>✓</b> built successfully</code></div>
-        </article>
-        <article class="feature-card feature-preview">
-          <div class="feature-top"><span class="feature-index">04 / WEB PREVIEW</span><span class="feature-mark">◫</span></div>
-          <h3>Preview web projects in a tab.</h3><p>Open HTML and PHP pages in a built-in preview tab. The Live Server extension serves local workspace files.</p>
-          <div class="preview-url"><span>●</span> http://127.0.0.1:5500/index.html <b>Go</b></div>
-        </article>
-        <article class="feature-card feature-extension">
-          <div class="feature-top"><span class="feature-index">05 / EXTENSIONS</span><span class="feature-mark">◇</span></div>
-          <h3>Extend Atlas with an SDK.</h3><p>Create local extensions with commands, toolbar actions, panels, settings, language tools, themes, and more.</p>
-          <a href="./extensions.html" class="text-link">Read the extension guide <span>↗</span></a>
-          <a href="https://atlas-ide-marketplace.pages.dev/" class="text-link marketplace-link">Explore the extension marketplace <span>↗</span></a>
-        </article>
-        <article class="feature-card feature-layout">
-          <div class="feature-top"><span class="feature-index">06 / WORKSPACE</span><span class="feature-mark">▤</span></div>
-          <h3>Keep the whole project visible.</h3><p>Navigate folders and files, inspect symbols, and switch between code, notes, preview, and tools in editor tabs.</p>
-          <div class="tree-sample"><span>⌄</span> atlas-project <small>⌄ src</small><b>◈ App.jsx</b><b>▱ index.html</b><small>⌄ notes</small><b>▤ Security.md</b></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="screenshots" id="screenshots">
-      <div class="page-width">
-        <div class="section-heading screenshot-heading">
-          <div class="eyebrow"><i></i> TAKE A LOOK AROUND</div>
-          <h2>A familiar place<br>for <span>different kinds of work.</span></h2>
-          <p>Browse the code workspace, write and link Markdown notes, explore the graph, and preview a local site.</p>
-        </div>
-        <div class="gallery-grid">
-          <figure class="gallery-item gallery-wide"><img src="./images/atlas-editor.png" alt="Code editor with project tree, terminal, and inspector" loading="lazy" width="1849" height="1053"><figcaption><span>01</span><b>Code workspace</b><small>Editor · project navigation · terminal</small></figcaption></figure>
-          <figure class="gallery-item"><img src="./images/markdown-notes.png" alt="Markdown notes rendered with headings, code, and outline" loading="lazy" width="1848" height="1046"><figcaption><span>02</span><b>Markdown notes</b><small>Rich preview · note links</small></figcaption></figure>
-          <figure class="gallery-item"><img src="./images/note-graph.png" alt="Knowledge graph connecting Markdown notes" loading="lazy" width="1474" height="815"><figcaption><span>03</span><b>Notes graph</b><small>Visualize links between notes</small></figcaption></figure>
-          <figure class="gallery-item"><img src="./images/live-preview.png" alt="Website running inside Atlas IDE's embedded preview tab" loading="lazy" width="1860" height="1041"><figcaption><span>04</span><b>In-editor web preview</b><small>View local HTML projects</small></figcaption></figure>
-          <figure class="gallery-item"><img src="./images/inspector-live-server.png" alt="Atlas IDE with the Live Server extension tab and inspector" loading="lazy" width="1840" height="1029"><figcaption><span>05</span><b>Live Server extension</b><small>Extension tab · project inspector</small></figcaption></figure>
-          <figure class="gallery-item gallery-navigation"><img src="./images/project-navigation.png" alt="Atlas IDE project navigator sidebar" loading="lazy" width="282" height="200"><figcaption><span>06</span><b>Project navigation</b><small>Files and folders in reach</small></figcaption></figure>
+    <section class="stage" id="showcase" data-scene="2">
+      <div class="stage-inner showcase-layout">
+        <div class="showcase-copy"><div class="stage-heading"><div class="eyebrow"><i></i> ATLAS IN USE</div><h2 class="section-title">See the work.<br><span>Stay in it.</span></h2><p>One workspace can hold a source file, a learning note, a connected graph, and a running site. The screenshots below show those features in Atlas IDE.</p></div><a class="text-link" href="./extensions.html">Learn how to create an extension ↗</a></div>
+        <div class="showcase-grid">
+          <figure class="shot"><img src="./images/atlas-editor.png" alt="Code editor with file navigator, terminal, and inspector" loading="lazy" width="1849" height="1053"><figcaption><b>Code workspace</b><small>Project files, editor, terminal, and inspector</small></figcaption></figure>
+          <figure class="shot"><img src="./images/markdown-notes.png" alt="Rendered Markdown note with headings and code blocks" loading="lazy" width="1848" height="1046"><figcaption><b>Markdown notes</b><small>Readable project documentation</small></figcaption></figure>
+          <figure class="shot"><img src="./images/note-graph.png" alt="Graph connecting linked notes" loading="lazy" width="1474" height="815"><figcaption><b>Note graph</b><small>Explore linked knowledge</small></figcaption></figure>
+          <figure class="shot"><img src="./images/live-preview.png" alt="Local website preview shown inside Atlas IDE" loading="lazy" width="1860" height="1041"><figcaption><b>Live preview</b><small>Render a local website in an editor tab</small></figcaption></figure>
+          <figure class="shot"><img src="./images/inspector-live-server.png" alt="Atlas IDE with the Live Server extension open" loading="lazy" width="1840" height="1029"><figcaption><b>Live Server extension</b><small>Extension panel and workspace inspector</small></figcaption></figure>
+          <figure class="shot"><img src="./images/project-navigation.png" alt="Atlas IDE project navigation tree with folders and files" loading="lazy" width="282" height="200"><figcaption><b>Project navigation</b><small>Move through workspace files and folders</small></figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="language-band" id="languages">
-      <div class="page-width language-layout">
-        <div><div class="eyebrow"><i></i> LANGUAGE TOOLS</div><h2>One editor.<br><span>Many toolchains.</span></h2><p>Connect supported language servers, compilers, interpreters, and package managers through Atlas settings. Features depend on the tools installed for each language.</p><a class="text-link" href="https://github.com/pradeepkumar0404/Atlas-IDE/blob/main/docs/language-intelligence.md">Language support details <span>↗</span></a></div>
-        <div class="language-panel"><div class="panel-label"><i></i> BUILT FOR EVERYDAY DEVELOPMENT</div><div class="language-chips"><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Java</span><span>C</span><span>C++</span><span>Rust</span><span>Go</span><span>C#</span><span>PHP</span><span>HTML & CSS</span><span>Markdown</span></div><div class="panel-note">Language services and builds vary by project configuration.</div></div>
+    <section class="stage" id="contact" data-scene="3">
+      <div class="stage-inner contact-layout">
+        <div><div class="eyebrow"><i></i> START BUILDING</div><h2 class="section-title">Your next idea<br><span>fits here.</span></h2><p class="hero-copy" style="max-width:510px;color:#a9b6c2;font-size:13px">Download Atlas IDE, explore community extensions, or build your own extension with the SDK. Linux downloads include distribution-specific packages and install steps.</p><div class="download-options"><a class="button" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-x64.exe">Windows x64 ↓</a><a class="button button-secondary" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-arm64.exe">Windows ARM64 ↓</a><button class="button button-secondary" type="button" data-open-linux>Linux downloads ↓</button></div><p class="features-note">Arch Linux: <code>paru -S atlas-ide</code> will work after the AUR package is published. Until then, choose Arch Linux in the Linux download menu.</p></div>
+        <aside class="contact-panel"><h3>Explore the Atlas ecosystem</h3><p>Get the desktop IDE, browse extension listings, or follow the developer guide.</p><div class="contact-links"><a class="contact-link" href="https://atlas-ide-marketplace.pages.dev/"><span>Atlas Extensions Marketplace</span><span>↗</span></a><a class="contact-link" href="./extensions.html"><span>Build an Atlas extension</span><span>↗</span></a><a class="contact-link" href="https://github.com/pradeepkumar0404/Atlas-IDE"><span>Source code and documentation</span><span>↗</span></a><a class="contact-link" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0"><span>Release notes and checksums</span><span>↗</span></a></div></aside>
       </div>
-    </section>
-
-    <section class="workflow-section page-width" aria-labelledby="workflow-title">
-      <div class="section-heading"><div class="eyebrow"><i></i> A SIMPLE WORKFLOW</div><h2 id="workflow-title">From project to<br><span>finished preview.</span></h2><p>Atlas keeps the steps of everyday development close together, so you can focus on the work instead of switching windows.</p></div>
-      <div class="workflow-grid">
-        <article><span>01</span><h3>Open a workspace</h3><p>Choose a project folder and use the navigator to move through files, folders, notes, and source control.</p><div class="workflow-image"><img src="./images/project-navigation.png" alt="The project navigator listing a workspace and its files" loading="lazy" width="282" height="200"></div></article>
-        <article><span>02</span><h3>Build and write</h3><p>Edit code or Markdown. Use the integrated terminal and language tools available for your project.</p><div class="workflow-image"><img src="./images/markdown-notes.png" alt="A Markdown note open in Atlas IDE" loading="lazy" width="1848" height="1046"></div></article>
-        <article><span>03</span><h3>Preview and connect</h3><p>Preview supported local web projects in an editor tab, and connect notes with links and a graph.</p><div class="workflow-image"><img src="./images/live-preview.png" alt="A local website displayed in Atlas IDE's preview tab" loading="lazy" width="1860" height="1041"></div></article>
-      </div>
-    </section>
-
-    <section class="download-section page-width" id="download">
-      <div class="download-intro"><div class="eyebrow"><i></i> ATLAS IDE 2.0.0</div><h2>Choose your<br><span>download.</span></h2><p>Windows installers and Linux packages for the platforms below. All listed Linux builds are x86_64.</p><a class="text-link" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0">Release notes and checksums <span>↗</span></a></div>
-      <div class="download-list">
-        <a class="download-row" data-platform="windows" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-x64.exe"><span class="download-icon">⊞</span><span><b>Windows x64</b><small>Interactive setup installer · 10/11</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-win-arm64.exe"><span class="download-icon">⊞</span><span><b>Windows ARM64</b><small>Setup installer for ARM devices</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <a class="download-row" data-platform="linux" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-amd64.deb"><span class="download-icon linux">↓</span><span><b>Debian & Ubuntu</b><small>.deb package · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.rpm"><span class="download-icon linux">↓</span><span><b>Fedora & RHEL</b><small>.rpm package · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.pacman"><span class="download-icon linux">↓</span><span><b>Arch Linux package</b><small>.pacman package · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <a class="download-row" href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/Atlas-IDE-2.0.0-linux-x86_64.AppImage"><span class="download-icon linux">↓</span><span><b>Linux AppImage</b><small>Portable application · x86_64</small></span><span class="download-action">Download <i>↗</i></span></a>
-        <div class="aur-row"><div><b>Arch users: install with paru</b><small>AUR package publication is still pending. Until then, use the direct Arch package above.</small></div><code>paru -S atlas-ide</code></div>
-      </div>
-      <div class="download-footer"><img src="./logo.png" alt="Atlas IDE logo" width="54" height="54"><span>Build with focus.<br><small>Atlas IDE · Version 2.0.0</small></span><a href="./extensions.html">Create an extension <i>↗</i></a></div>
     </section>
   </main>
 
-  <dialog class="linux-dialog" id="linux-download-dialog" aria-labelledby="linux-dialog-title">
-    <div class="dialog-head"><div><div class="eyebrow"><i></i> LINUX DOWNLOADS</div><h2 id="linux-dialog-title">Choose your package.</h2><p>Choose the package for your Linux distribution. These v2.0.0 builds are for x86_64 PCs.</p></div><button type="button" class="dialog-close" data-close-dialog aria-label="Close">×</button></div>
-    <label class="linux-select-label" for="linux-distro">1. Choose your Linux type</label>
-    <div class="linux-select-wrap"><select id="linux-distro"><option value="" selected disabled>Select a distribution or package type</option><option value="debian">Ubuntu / Debian (.deb)</option><option value="fedora">Fedora / RHEL (.rpm)</option><option value="arch">Arch Linux (.pacman)</option><option value="appimage">Other Linux distribution (AppImage)</option></select><span aria-hidden="true">⌄</span></div>
-    <section class="linux-download-result" id="linux-download-result" aria-live="polite" hidden>
-      <div><span class="result-step">2. YOUR DOWNLOAD</span><h3 id="linux-result-title">Choose a Linux type</h3><p id="linux-result-copy">Select an option above to see the matching package and install command.</p><code id="linux-install-command" class="install-command"></code></div>
-      <a id="linux-download-button" class="button button-primary" href="#" download><span>Download package</span><span aria-hidden="true">↓</span></a>
-    </section>
-    <p class="dialog-footnote">All current Linux downloads are x86_64. Linux ARM packages are not available in this release. For Windows ARM64, use the separate Windows ARM64 installer.</p>
+  <footer class="site-footer"><a class="brand" href="#hero"><img src="./logo.png" alt=""><span>ATLAS <small>IDE</small></span></a><span>Code, notes, and local previews.</span><nav aria-label="Footer"><a href="https://atlas-ide-marketplace.pages.dev/">Marketplace</a><a href="./extensions.html">Extension guide</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE">GitHub</a></nav><small>Atlas IDE 2.0.0</small></footer>
+
+  <button class="motion-toggle" id="motion-toggle" type="button" aria-label="Toggle reduced motion" aria-pressed="false" title="Toggle reduced motion">◉ <span>Reduced motion</span></button>
+  <div class="view-tools"><button id="wire-toggle" type="button" aria-label="Toggle wireframe debug view" aria-pressed="false">◇ <span>Wireframe</span></button><span class="view-tools-separator"></span><span id="scene-count">01 / 04</span></div>
+  <dialog class="linux-dialog" id="linux-dialog" aria-labelledby="linux-dialog-title">
+    <div class="dialog-head"><div><div class="eyebrow"><i></i> LINUX DOWNLOADS</div><h2 id="linux-dialog-title">Choose your Linux type.</h2><p>Select a distribution. We’ll show its matching package and a separate download button.</p></div><button type="button" class="dialog-close" data-close aria-label="Close dialog">×</button></div>
+    <label class="linux-select-label" for="linux-distro">1. Select a distribution or package</label>
+    <div class="linux-select-wrap"><select id="linux-distro"><option value="" selected disabled>Choose Linux type…</option><option value="debian">Ubuntu / Debian (.deb)</option><option value="fedora">Fedora / RHEL (.rpm)</option><option value="arch">Arch Linux (.pacman)</option><option value="appimage">Other Linux (.AppImage)</option></select><span class="select-chevron" aria-hidden="true">⌄</span></div>
+    <section class="linux-result" id="linux-result" aria-live="polite" hidden><div><span class="result-label">2. DOWNLOAD AND INSTALL</span><h3 id="linux-result-title"></h3><p id="linux-result-copy"></p><code id="linux-install-command" class="install-command"></code></div><a class="button" id="linux-download-button" href="#"><span>Download</span><span aria-hidden="true">↓</span></a></section>
+    <p class="dialog-note">All Linux packages in v2.0.0 are x86_64. Linux ARM builds are not available in this release. The Arch AUR command is listed on the download page once the package is published.</p>
   </dialog>
 
-  <footer class="site-footer page-width"><a class="brand" href="#top"><img src="./logo.png" alt="" width="30" height="30"><span>ATLAS <small>IDE</small></span></a><p>A desktop workspace for code and connected ideas.</p><nav aria-label="Footer"><a href="./extensions.html">Extension documentation</a><a href="https://atlas-ide-marketplace.pages.dev/">Extension marketplace</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE">GitHub</a><a href="https://github.com/pradeepkumar0404/Atlas-IDE/releases/tag/v2.0.0">Release</a></nav><small>© <span id="year">2026</span> Atlas IDE</small></footer>
+  <script>
+    (() => {
+      const navToggle = document.querySelector('#nav-toggle');
+      const siteNav = document.querySelector('#site-nav');
+      const dialog = document.querySelector('#linux-dialog');
+      const distroSelect = document.querySelector('#linux-distro');
+      const result = document.querySelector('#linux-result');
+      const motionToggle = document.querySelector('#motion-toggle');
+      const wireToggle = document.querySelector('#wire-toggle');
+      const canvas = document.querySelector('#atlas-canvas');
+      const sceneLabel = document.querySelector('#scene-count');
+      const stages = [...document.querySelectorAll('[data-scene]')];
+      const smallScreen = matchMedia('(max-width: 760px)').matches;
+      const lowPower = (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
+      let renderer, scene, camera, core;
+      let animationFrame = 0;
+      let alive = true;
+      let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let wireframe = false;
+      let pointerX = 0, pointerY = 0;
+      let orbitX = 0, orbitY = 0;
+      let dragging = false, previousX = 0, previousY = 0;
+
+      document.body.classList.toggle('motion-off', reduced);
+      motionToggle.setAttribute('aria-pressed', String(reduced));
+
+      navToggle.addEventListener('click', () => {
+        const open = navToggle.getAttribute('aria-expanded') !== 'true';
+        navToggle.setAttribute('aria-expanded', String(open));
+        siteNav.classList.toggle('open', open);
+      });
+      siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }));
+      document.querySelectorAll('[data-target]').forEach(button => button.addEventListener('click', () => {
+        document.querySelector(button.dataset.target)?.scrollIntoView({
+          behavior: reduced ? 'auto' : 'smooth',
+        });
+      }));
+
+      document.querySelectorAll('[data-open-linux]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
+      dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+
+      const releaseBase = 'https://github.com/pradeepkumar0404/Atlas-IDE/releases/download/v2.0.0/';
+      const packages = {
+        debian: {
+          title: 'Ubuntu / Debian package',
+          copy: 'Download the .deb file, then open it or install it with APT.',
+          command: 'sudo apt install ./Atlas-IDE-2.0.0-linux-amd64.deb',
+          file: 'Atlas-IDE-2.0.0-linux-amd64.deb',
+        },
+        fedora: {
+          title: 'Fedora / RHEL package',
+          copy: 'Download the .rpm file and install it with DNF.',
+          command: 'sudo dnf install ./Atlas-IDE-2.0.0-linux-x86_64.rpm',
+          file: 'Atlas-IDE-2.0.0-linux-x86_64.rpm',
+        },
+        arch: {
+          title: 'Arch Linux package',
+          copy: 'Download the package and install it with pacman.',
+          command: 'sudo pacman -U ./Atlas-IDE-2.0.0-linux-x86_64.pacman',
+          file: 'Atlas-IDE-2.0.0-linux-x86_64.pacman',
+        },
+        appimage: {
+          title: 'Portable Linux AppImage',
+          copy: 'AppImage works on many distributions. Make the file executable, then open it.',
+          command: 'chmod +x Atlas-IDE-2.0.0-linux-x86_64.AppImage',
+          file: 'Atlas-IDE-2.0.0-linux-x86_64.AppImage',
+        },
+      };
+      distroSelect.addEventListener('change', () => {
+        const pkg = packages[distroSelect.value];
+        if (!pkg) return;
+        document.querySelector('#linux-result-title').textContent = pkg.title;
+        document.querySelector('#linux-result-copy').textContent = pkg.copy;
+        document.querySelector('#linux-install-command').textContent = pkg.command;
+        const button = document.querySelector('#linux-download-button');
+        button.href = releaseBase + pkg.file;
+        button.querySelector('span').textContent = 'Download ' + pkg.file;
+        result.hidden = false;
+      });
+
+      motionToggle.addEventListener('click', () => {
+        reduced = !reduced;
+        document.body.classList.toggle('motion-off', reduced);
+        motionToggle.setAttribute('aria-pressed', String(reduced));
+        if (reduced) stopAnimation();
+        else startAnimation();
+      });
+      wireToggle.addEventListener('click', () => {
+        wireframe = !wireframe;
+        wireToggle.setAttribute('aria-pressed', String(wireframe));
+        setWireframe();
+        renderOnce();
+      });
+
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          sceneLabel.textContent = '0' + (Number(entry.target.dataset.scene) + 1) + ' / 04';
+          if (reduced) renderOnce();
+        });
+      }, { threshold: .45 });
+      stages.forEach(stage => sectionObserver.observe(stage));
+
+      function setWireframe() {
+        if (!scene) return;
+        scene.traverse(object => {
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach(material => {
+            if (material && 'wireframe' in material) material.wireframe = wireframe;
+          });
+        });
+      }
+      function updateScene() {
+        if (!renderer || !camera || !core) return;
+        const progress = Math.min(1, Math.max(0,
+          window.scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+        const views = [
+          { x: 0, y: 0, z: 7.2, fov: 43, rx: 0, ry: 0 },
+          { x: 2.15, y: .75, z: 7.5, fov: 49, rx: .18, ry: -.8 },
+          { x: -1.25, y: -.35, z: 6.5, fov: 40, rx: -.26, ry: 1.45 },
+          { x: 1.65, y: .35, z: 7.4, fov: 47, rx: .12, ry: 2.85 },
+        ];
+        const segment = progress * 3;
+        const index = Math.min(2, Math.floor(segment));
+        const t = segment - index;
+        const ease = t * t * (3 - 2 * t);
+        const from = views[index], to = views[index + 1];
+        const px = reduced ? 0 : pointerX;
+        const py = reduced ? 0 : pointerY;
+        camera.position.set(
+          from.x + (to.x - from.x) * ease + px * .17,
+          from.y + (to.y - from.y) * ease + py * .13,
+          from.z + (to.z - from.z) * ease,
+        );
+        camera.fov = from.fov + (to.fov - from.fov) * ease;
+        camera.updateProjectionMatrix();
+        camera.lookAt(0, 0, 0);
+        const blend = reduced ? 1 : .045;
+        core.rotation.x += (from.rx + (to.rx - from.rx) * ease + py * .09 + orbitX - core.rotation.x) * blend;
+        core.rotation.y += (from.ry + (to.ry - from.ry) * ease + px * .12 + orbitY - core.rotation.y) * blend;
+        if (!reduced) core.rotation.z = Math.sin(performance.now() * .00025) * .08;
+      }
+      function renderOnce() {
+        if (!alive || !renderer || !scene || !camera) return;
+        updateScene();
+        renderer.render(scene, camera);
+      }
+      function stopAnimation() {
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        renderOnce();
+      }
+      function startAnimation() {
+        if (!renderer || animationFrame || !alive) return;
+        const frame = () => {
+          if (!alive) return;
+          animationFrame = requestAnimationFrame(frame);
+          updateScene();
+          renderer.render(scene, camera);
+        };
+        animationFrame = requestAnimationFrame(frame);
+      }
+      function fallback() {
+        document.body.classList.add('static-mode');
+        document.querySelector('.view-tools').hidden = true;
+      }
+      function resize() {
+        if (!renderer || !camera) return;
+        if (innerWidth <= 760) {
+          fallback();
+          stopAnimation();
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(innerWidth, innerHeight);
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        if (reduced) renderOnce();
+      }
+      function disposeScene() {
+        scene?.traverse(object => {
+          object.geometry?.dispose();
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach(material => material?.dispose());
+        });
+        renderer?.dispose();
+      }
+
+      if (smallScreen || lowPower) {
+        fallback();
+      } else {
+        async function initializeScene() {
+          try {
+            const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+            if (!alive) return;
+            renderer = new THREE.WebGLRenderer({
+              canvas, antialias: true, alpha: true, powerPreference: 'low-power',
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            renderer.setSize(innerWidth, innerHeight);
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.15;
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x070a10, .027);
+            camera = new THREE.PerspectiveCamera(43, innerWidth / innerHeight, .1, 80);
+            camera.position.set(0, 0, 7.2);
+            scene.add(new THREE.HemisphereLight(0xb8e9ff, 0x080c16, 1.15));
+            const keyLight = new THREE.DirectionalLight(0xe5fff4, 4.2);
+            keyLight.position.set(3, 4, 5);
+            scene.add(keyLight);
+            const rimLight = new THREE.PointLight(0x49edc0, 42, 11);
+            rimLight.position.set(-3, 1, 2);
+            scene.add(rimLight);
+            const blueLight = new THREE.PointLight(0x548fff, 34, 12);
+            blueLight.position.set(3, -2, -2);
+            scene.add(blueLight);
+
+            core = new THREE.Group();
+            core.position.set(1.2, 0, 0);
+            scene.add(core);
+            const crystalMaterial = new THREE.MeshPhysicalMaterial({
+              color: 0x54dcb4, metalness: .76, roughness: .2,
+              clearcoat: .95, clearcoatRoughness: .12,
+              emissive: 0x073c31, emissiveIntensity: .65,
+            });
+            core.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.22, 2), crystalMaterial));
+            core.add(new THREE.Mesh(
+              new THREE.OctahedronGeometry(.73, 1),
+              new THREE.MeshPhysicalMaterial({
+                color: 0xc4fff1, metalness: .42, roughness: .16,
+                transmission: .27, thickness: .8,
+                emissive: 0x0e705c, emissiveIntensity: .55,
+              }),
+            ));
+            const ringMaterial = new THREE.MeshStandardMaterial({
+              color: 0x93eddd, metalness: .82, roughness: .24,
+              emissive: 0x174e56, emissiveIntensity: .75,
+            });
+            [[2.05, .08, .18], [1.72, 1.1, -.8], [2.38, -.95, .55]].forEach(([radius, x, y]) => {
+              const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, .012, 8, 180), ringMaterial);
+              ring.rotation.set(x, y, Math.PI * .18);
+              core.add(ring);
+            });
+
+            const positions = [], colors = [];
+            for (let i = 0; i < 180; i++) {
+              const phi = Math.acos(2 * Math.random() - 1);
+              const theta = 2 * Math.PI * Math.random();
+              const radius = 2.7 + Math.random() * 1.9;
+              positions.push(
+                radius * Math.sin(phi) * Math.cos(theta),
+                radius * Math.sin(phi) * Math.sin(theta),
+                radius * Math.cos(phi),
+              );
+              const color = new THREE.Color(i % 5 === 0 ? 0x73f4cd : 0x6398c6);
+              colors.push(color.r, color.g, color.b);
+            }
+            const particleGeometry = new THREE.BufferGeometry();
+            particleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            particleGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+            scene.add(new THREE.Points(particleGeometry, new THREE.PointsMaterial({
+              size: .035, vertexColors: true, transparent: true, opacity: .72,
+              depthWrite: false, sizeAttenuation: true,
+            })));
+
+            canvas.addEventListener('webglcontextlost', event => {
+              event.preventDefault();
+              alive = false;
+              stopAnimation();
+              fallback();
+            });
+            addEventListener('resize', resize);
+            addEventListener('scroll', () => { if (reduced) renderOnce(); }, { passive: true });
+            addEventListener('pointermove', event => {
+              pointerX = (event.clientX / innerWidth - .5) * 2;
+              pointerY = (event.clientY / innerHeight - .5) * 2;
+              if (dragging) {
+                orbitY += (event.clientX - previousX) * .008;
+                orbitX += (event.clientY - previousY) * .008;
+                previousX = event.clientX;
+                previousY = event.clientY;
+                if (reduced) renderOnce();
+              }
+            }, { passive: true });
+
+            const art = document.querySelector('.hero-art');
+            art.addEventListener('pointerdown', event => {
+              if (event.target.closest('.hotspot')) return;
+              dragging = true;
+              previousX = event.clientX;
+              previousY = event.clientY;
+              art.setPointerCapture(event.pointerId);
+            });
+            art.addEventListener('pointerup', () => { dragging = false; });
+            art.addEventListener('pointercancel', () => { dragging = false; });
+            setWireframe();
+            resize();
+            if (reduced) renderOnce();
+            else startAnimation();
+          } catch (error) {
+            console.warn('Atlas 3D view unavailable; showing static fallback.', error);
+            fallback();
+            disposeScene();
+          }
+        }
+        initializeScene();
+      }
+
+      addEventListener('pagehide', () => {
+        alive = false;
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        disposeScene();
+      });
+    })();
+  </script>
 </body>
 </html>

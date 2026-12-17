@@ -9,6 +9,8 @@ Static Atlas IDE landing page and extension authoring guide, hosted on Cloudflar
 - Screenshots: `images/`
 - Logo and favicon: `logo.png`
 
+The landing page is self-contained in `index.html`: its styles and interactions are inline, with Three.js loaded as an ES module from jsDelivr. It builds a procedural 3D scene on desktop and uses a static visual on mobile, low-power devices, or when WebGL is unavailable. The extension guide remains a separate static page.
+
 ## Preview locally
 
 From this directory, run:
