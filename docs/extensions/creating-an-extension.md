@@ -126,6 +126,6 @@ Install it using **Extensions → Install → Package**. Package validation chec
 - [UI API](ui-api.md)
 - [Permissions](permissions.md)
 - [Local development](local-development.md)
-- [Live Server source](https://github.com/pradeepkumar0404/Atlas-IDE/tree/main/Atlas-Extension)
+- [Browse the included example extensions](examples/README.md)
 
 The [Atlas Extensions Marketplace](https://atlas-ide-marketplace.pages.dev/) accepts web listings and extension package uploads. The IDE's local extension manager does not yet browse that catalogue or install packages remotely; users can still install a downloaded `.atlas-ext` package locally.

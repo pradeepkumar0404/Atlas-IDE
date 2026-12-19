@@ -1,0 +1,7 @@
+# Permissions and isolation
+
+Manifest permissions are requests, not grants. The Extensions tab lists each request and asks before enabling with selected grants. The parent broker checks every privileged call: `workspace.read`, `workspace.write`, `network`, `terminal`, `process`, `secrets`, and `ai`. Brokered network requests are HTTPS-only, exact-host allowlisted, redirect-blocked, and bounded. A separately granted terminal/process child can use the network directly when the extension also has `network`; that direct traffic is not restricted to `networkHosts`. Terminal uses argv, not a shell. Process execution is broad and high trust.
+
+Extension code runs in a separate Node process with Node's Permission Model (minimum Node 22.13). On Linux, Bubblewrap mounts the extension read-only, private storage, required runtime files, and only granted workspace paths; without Bubblewrap, extensions that request `process` are refused. Other platforms rely on Node permissions and broker checks and do not provide an OS-level filesystem/network namespace. Secrets currently require Linux Secret Service. Extension CPU quotas are not enforced; Node heap is not a complete resource quota, and managed external processes have no CPU/memory quota. Do not install code from untrusted parties assuming full OS sandboxing.
+
+Private state is per extension. There is no API to read another extension's storage. Package SHA-256 verifies archive integrity only; publisher signatures are not implemented.

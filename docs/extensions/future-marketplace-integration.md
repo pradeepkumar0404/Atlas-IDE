@@ -1,5 +1,5 @@
 # Future catalogue integration
 
-No marketplace website, catalogue service, remote install, download, authentication, update, signature, or publishing service is included. Local installation is implemented through `ExtensionManager.installDirectory` and `installPackage`.
+The [Atlas Extensions Marketplace](https://atlas-ide-marketplace.pages.dev/) provides a website for listings and publishing. Browsing the catalogue and installing packages from that site are not yet connected to Atlas IDE's local extension manager. Local installation is implemented through `ExtensionManager.installDirectory` and `installPackage`.
 
-Future provider contracts are declared in `extensions/platform/providers.mjs`: catalogue, remote package, publisher identity, update, signature verification, registry authentication, and publishing. These currently throw an explicit unconfigured error. A future provider should deliver the same `.atlas-ext` artifact and pass the same local package validator. SHA-256 is not a publisher signature.
+Provider contracts for catalogue, remote package, publisher identity, update, signature verification, registry authentication, and publishing are reserved for future IDE integration. Marketplace site listings and package upload are separate from those IDE-side provider contracts. Any IDE install provider should deliver the same `.atlas-ext` artifact and pass the local package validator. SHA-256 is not a publisher signature.

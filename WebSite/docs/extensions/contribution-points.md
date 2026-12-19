@@ -1,0 +1,5 @@
+# Contribution points
+
+Contributions are declared in `contributes` or registered at activation. Implemented UI/runtime contributions: commands, declarative sidebar views, toolbar/editor action buttons, status-bar items, file icon mappings, folder icon mappings, and selectable themes. Completion and hover providers use Atlas language adapters. AI provider/agent registrations are available to the current AI provider bridge. Declared settings are validated and persisted.
+
+The manifest accepts metadata keys for sidebar, tabs, editor views, inspector, bottom panel, toolbar, menus, status bar, languages, definitions, references, rename, diagnostics, code actions, formatters, linters, snippets, folding, diff/preview, build/run, debugger, LSP/DAP, tests, compiler, Git/source control, terminal, file watcher, templates, file previews/formats, AI commands, security/network tools, and project explorers. Those keys do not currently create Atlas UI or services unless noted above. Do not rely on them as active runtime features.

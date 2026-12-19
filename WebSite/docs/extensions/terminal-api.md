@@ -1,0 +1,3 @@
+# Terminal API
+
+`atlas.terminal.run(command,args)` requires `terminal`, passes an executable and argv without a shell, uses the active workspace as its sandbox cwd (workspace files are mounted only with a workspace grant), and times out after 30 seconds. A `network` grant permits direct network access to commands started through this API, beyond the host-broker hostname allowlist. `atlas.process.start/stop` is a separate, higher-trust managed process API requiring `process` and Linux Bubblewrap. It is capped at five processes per extension and stopped on deactivation. A pseudo-terminal or terminal UI contribution API is not implemented.

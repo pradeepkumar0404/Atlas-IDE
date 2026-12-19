@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 1,
+  "apiVersion": "1.0.0",
+  "minimumAtlasVersion": "0.1.0",
+  "id": "sample.hello-atlas",
+  "name": "Hello Atlas",
+  "publisher": "Sample",
+  "version": "1.0.0",
+  "description": "A local Atlas extension with a command, declarative sidebar view, status item, and sample AI provider.",
+  "entryPoint": "index.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "permissions": [
+    "ai"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "helloAtlas.greet",
+        "title": "Hello Atlas: Greet"
+      },
+      {
+        "command": "helloAtlas.proxy",
+        "title": "Hello Atlas: Proxy command"
+      }
+    ],
+    "views": [
+      {
+        "id": "helloAtlas.panel",
+        "title": "Hello Atlas",
+        "location": "sidebar"
+      }
+    ],
+    "toolbar": [
+      {
+        "id": "helloAtlas.toolbar",
+        "title": "Hello",
+        "command": "helloAtlas.greet"
+      }
+    ],
+    "editorActions": [
+      {
+        "id": "helloAtlas.editor",
+        "title": "Hello Editor",
+        "command": "helloAtlas.greet"
+      }
+    ],
+    "themes": [
+      {
+        "id": "helloAtlas.midnight",
+        "label": "Hello Midnight",
+        "colors": {
+          "--bg": "#101318",
+          "--panel": "#191e26",
+          "--editor": "#0d1015",
+          "--text": "#e5eaf2",
+          "--accent": "#7798d7"
+        }
+      }
+    ]
+  }
+}

@@ -6,4 +6,4 @@ Version 1 requires `manifestVersion: 1`, a publisher-qualified `id`, semantic `v
 
 `configuration` is an array of setting definitions (`key`, optional title, `type` of string/number/boolean, and `default`). `contributes` is an object of typed arrays. The host validates objects and selected fields; contribution metadata outside the implemented adapters is not activated.
 
-Example: [`extensions/templates/hello/atlas-extension.json`](../../extensions/templates/hello/atlas-extension.json). A package containing only `package.json` is rejected.
+See the [Hello Atlas example manifest](assets/hello-atlas-manifest.json). A package containing only `package.json` is rejected; Atlas requires `atlas-extension.json`.
